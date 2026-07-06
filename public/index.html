@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>J4LS ACADEMY</title>
+
+<link rel="icon" type="image/png" href="https://upload-file.applicationservice.id/uploads/file-1783326675201415958-geminigeneratedimage7xk2af7xk2af7xk2copy.png" />
+<link rel="apple-touch-icon" href="https://upload-file.applicationservice.id/uploads/file-1783326675201415958-geminigeneratedimage7xk2af7xk2af7xk2copy.png" />
+
+  <script>
+    window.tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              kampus: {
+                50: '#eefdf7',
+                100: '#d5f8eb',
+                500: '#14b879',
+                600: '#0f9663',
+                700: '#0d7951'
+              }
+            },
+            boxShadow: {
+              panel: '0 18px 48px rgba(15, 23, 42, 0.08)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <style>
+    [v-cloak] { display: none; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #172033;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    .page-bg {
+      background:
+        linear-gradient(135deg, rgba(20,184,121,.09), transparent 28%),
+        linear-gradient(315deg, rgba(37,99,235,.07), transparent 24%),
+        #f4f7fb;
+    }
+    .field {
+      width: 100%;
+      border: 1px solid #d8e0ec;
+      border-radius: 8px;
+      background: #fff;
+      color: #172033;
+      padding: 11px 12px;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .field:focus {
+      border-color: #14b879;
+      box-shadow: 0 0 0 4px rgba(20,184,121,.13);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: #14b879; color: #fff; }
+    .btn-primary:hover { background: #0f9663; }
+    .btn-soft { background: #eefdf7; color: #0d7951; border: 1px solid #b8ead5; }
+    .btn-soft:hover { background: #d5f8eb; }
+    .btn-ghost { background: #fff; color: #344256; border: 1px solid #d8e0ec; }
+    .btn-ghost:hover { background: #f8fafc; }
+    .btn-danger { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .btn-danger:hover { background: #ffe4e6; }
+    .panel {
+      background: rgba(255,255,255,.96);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+    }
+    .mini-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .sidebar {
+      background: #0f1b2d;
+      color: #dbeafe;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border-radius: 8px;
+      padding: 11px 12px;
+      text-align: left;
+      color: #c8d3e4;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-active { background: #14b879; color: #fff; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th {
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 12px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #eef2f7;
+      color: #334155;
+      vertical-align: top;
+    }
+    .modal-body { max-height: min(78vh, 720px); overflow-y: auto; }
+    .study-chart-grid {
+      background-image: linear-gradient(to top, #e2e8f0 1px, transparent 1px);
+      background-size: 100% 25%;
+    }
+    .study-chart-bar {
+      min-height: 0;
+      transition: height .18s ease;
+    }
+    .auth-shell {
+      background:
+        radial-gradient(circle at top left, rgba(20,184,121,.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(14,165,233,.16), transparent 28%),
+        linear-gradient(180deg, #f7fbff 0%, #eef6fb 100%);
+    }
+    .auth-panel {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(148, 163, 184, .22);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.10);
+    }
+    .auth-input {
+      position: relative;
+    }
+    .auth-input-icon {
+      position: absolute;
+      inset: 0 auto 0 14px;
+      display: grid;
+      place-items: center;
+      color: #64748b;
+      font-size: 18px;
+      pointer-events: none;
+    }
+    .auth-input-field {
+      padding-left: 42px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .panel, .mini-card { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="page-bg">
+  <div id="app" v-cloak>
+    <template v-if="!token">
+      <main class="auth-shell min-h-screen">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+          <header class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img
+                src="https://upload-file.applicationservice.id/uploads/file-1783326675201415958-geminigeneratedimage7xk2af7xk2af7xk2copy.png"
+                alt="J4LS Academy"
+                class="h-12 w-12 rounded-lg object-cover shadow-sm"
+              />
+              <div>
+                <p class="font-black text-xl text-slate-950">J4LS ACADEMY</p>
+                <p class="text-sm text-slate-500">Ekosistem pembelajaran dan administrasi akademik</p>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2">
+              <button class="btn" :class="authMode === 'register' ? 'btn-primary' : 'btn-ghost'" @click="authMode = 'register'">Daftar</button>
+              <button class="btn" :class="authMode === 'login' ? 'btn-primary' : 'btn-ghost'" @click="authMode = 'login'">Masuk</button>
+            </div>
+          </header>
+
+          <div class="mt-8 grid xl:grid-cols-[1.05fr_0.95fr] gap-6 items-start">
+            <section class="rounded-lg bg-[#0f1b2d] text-white overflow-hidden">
+              <div class="p-6 sm:p-8 xl:p-10">
+                <p class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-wide text-kampus-100">
+                  Portal Akademik Terpadu
+                </p>
+                <h1 class="mt-5 text-4xl sm:text-5xl font-black leading-tight">Belajar, mengajar, dan mengelola perkuliahan dalam satu ruang kerja.</h1>
+                <p class="mt-5 max-w-2xl text-slate-300 leading-7">
+                  Satu akun untuk akses materi, video pembelajaran, absensi, tugas harian, UTS, UAS, KRS, nilai, dan laporan akademik.
+                </p>
+
+                <div class="mt-8 grid sm:grid-cols-3 gap-3">
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-wide text-slate-400">Mahasiswa</p>
+                    <p class="mt-2 font-black">KRS, materi, tugas, rapor</p>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-wide text-slate-400">Dosen</p>
+                    <p class="mt-2 font-black">Materi, absensi, evaluasi</p>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-wide text-slate-400">Admin</p>
+                    <p class="mt-2 font-black">Data akademik dan akun</p>
+                  </div>
+                </div>
+
+                <div class="mt-8 grid sm:grid-cols-3 gap-3 text-sm">
+                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('admin', 'admin123')">
+                    <span class="block text-slate-400">Demo Admin</span>
+                    <span class="mt-1 block font-black">admin / admin123</span>
+                  </button>
+                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('dosen', 'dosen123')">
+                    <span class="block text-slate-400">Demo Dosen</span>
+                    <span class="mt-1 block font-black">dosen / dosen123</span>
+                  </button>
+                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('mahasiswa', 'mahasiswa123')">
+                    <span class="block text-slate-400">Demo Mahasiswa</span>
+                    <span class="mt-1 block font-black">mahasiswa / mahasiswa123</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-panel rounded-lg p-5 sm:p-7 xl:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold uppercase tracking-wide text-kampus-700">{{ authMode === 'register' ? 'Buat Akun Baru' : 'Masuk ke Akun' }}</p>
+                  <h2 class="mt-2 text-3xl font-black text-slate-950">{{ authMode === 'register' ? 'Bergabung dengan ekosistem akademik' : 'Lanjutkan ke dashboard akademik' }}</h2>
+                  <p class="mt-2 text-sm text-slate-500">{{ authMode === 'register' ? 'Registrasi mandiri untuk mahasiswa, dosen, atau admin sesuai kebutuhan portal.' : 'Gunakan email atau username yang sudah terdaftar.' }}</p>
+                </div>
+                <div class="sm:hidden flex items-center gap-2">
+                  <button class="btn" :class="authMode === 'register' ? 'btn-primary' : 'btn-ghost'" @click="authMode = 'register'">Daftar</button>
+                  <button class="btn" :class="authMode === 'login' ? 'btn-primary' : 'btn-ghost'" @click="authMode = 'login'">Masuk</button>
+                </div>
+              </div>
+
+              <form class="mt-6 space-y-4" @submit.prevent="submitAuth">
+                <template v-if="authMode === 'register'">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Nama Lengkap</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">O</span>
+                        <input v-model="authForm.fullName" class="field auth-input-field" required placeholder="Nama lengkap" />
+                      </div>
+                    </label>
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Email</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">@</span>
+                        <input v-model="authForm.email" class="field auth-input-field" type="email" required placeholder="nama@kampus.ac.id" />
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Kata Sandi</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">*</span>
+                        <input v-model="authForm.password" class="field auth-input-field" type="password" required placeholder="Minimal 6 karakter" />
+                      </div>
+                    </label>
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Konfirmasi Kata Sandi</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">*</span>
+                        <input v-model="authForm.confirmPassword" class="field auth-input-field" type="password" required placeholder="Ulangi kata sandi" />
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Peran</span>
+                      <select v-model="authForm.role" class="field mt-1">
+                        <option value="mahasiswa">Mahasiswa</option>
+                        <option value="dosen">Dosen</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                    </label>
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Nomor Telepon</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">+</span>
+                        <input v-model="authForm.phone" class="field auth-input-field" placeholder="08xxxxxxxxxx" />
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">Departemen / Program Studi</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">#</span>
+                        <input v-model="authForm.programStudi" list="program-study-options" class="field auth-input-field" :required="authForm.role !== 'admin'" placeholder="Contoh: Teknik Informatika" />
+                      </div>
+                    </label>
+                    <label class="block">
+                      <span class="text-sm font-bold text-slate-700">{{ authForm.role === 'dosen' ? 'NIDN' : 'NIM' }}</span>
+                      <div class="auth-input mt-1">
+                        <span class="auth-input-icon">=</span>
+                        <input v-model="authIdentityField" class="field auth-input-field" :placeholder="authForm.role === 'dosen' ? 'Opsional' : 'Opsional'" />
+                      </div>
+                    </label>
+                  </div>
+
+                  <datalist id="program-study-options">
+                    <option v-for="item in activeProgramStudies" :key="item.id" :value="item.name">{{ item.code }}</option>
+                  </datalist>
+
+                  <label class="inline-flex items-start gap-3 text-sm text-slate-600">
+                    <input v-model="authForm.termsAccepted" type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300" />
+                    <span>Saya setuju dengan syarat dan ketentuan penggunaan portal akademik.</span>
+                  </label>
+                </template>
+
+                <template v-else>
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Email atau Username</span>
+                    <div class="auth-input mt-1">
+                      <span class="auth-input-icon">@</span>
+                      <input v-model="authForm.identifier" class="field auth-input-field" required placeholder="Masukkan email atau username" />
+                    </div>
+                  </label>
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Kata Sandi</span>
+                    <div class="auth-input mt-1">
+                      <span class="auth-input-icon">*</span>
+                      <input v-model="authForm.password" class="field auth-input-field" type="password" required placeholder="Masukkan kata sandi" />
+                    </div>
+                  </label>
+                  <div class="flex justify-end">
+                    <button type="button" class="text-sm font-bold text-kampus-700 hover:text-kampus-600" @click="openModal('forgotPassword')">Lupa password?</button>
+                  </div>
+                </template>
+
+                <button class="btn btn-primary w-full min-h-[52px] text-lg" :disabled="authLoading">
+                  {{ authLoading ? 'Memproses...' : (authMode === 'register' ? 'Daftar Sekarang' : 'Masuk ke Dashboard') }}
+                </button>
+              </form>
+            </section>
+          </div>
+
+          <div v-if="modalType === 'forgotPassword'" class="fixed inset-0 z-50 bg-slate-900/55 p-3 sm:p-6 flex items-end sm:items-center justify-center no-print" @click.self="closeModal">
+            <div class="panel w-full max-w-xl overflow-hidden">
+              <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wide text-kampus-700">Pemulihan akun</p>
+                  <h2 class="text-xl font-black">{{ forgotPasswordStep === 'request' ? 'Lupa Password' : 'Reset Password' }}</h2>
+                </div>
+                <button class="h-10 w-10 rounded-lg border border-slate-200 bg-white" @click="closeModal">x</button>
+              </div>
+              <form class="p-5 space-y-4" @submit.prevent="saveModal">
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p class="text-sm font-black text-slate-800">{{ forgotPasswordStep === 'request' ? 'Kirim kode reset ke email' : 'Masukkan kode reset dan password baru' }}</p>
+                  <p class="mt-2 text-sm text-slate-600">
+                    {{ forgotPasswordStep === 'request' ? 'Kami akan mengirim kode 6 digit ke email yang terdaftar.' : 'Gunakan kode yang dikirim ke email untuk mengganti password akun.' }}
+                  </p>
+                </div>
+                <label class="block">
+                  <span class="block text-sm font-bold text-slate-700 mb-1">Email</span>
+                  <input v-model="forgotPasswordForm.email" class="field" type="email" required placeholder="nama@kampus.ac.id" />
+                </label>
+                <template v-if="forgotPasswordStep === 'verify'">
+                  <label class="block">
+                    <span class="block text-sm font-bold text-slate-700 mb-1">Kode Reset</span>
+                    <input v-model="forgotPasswordForm.code" class="field" inputmode="numeric" maxlength="6" required placeholder="6 digit" />
+                  </label>
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="block">
+                      <span class="block text-sm font-bold text-slate-700 mb-1">Password Baru</span>
+                      <input v-model="forgotPasswordForm.password" class="field" type="password" required placeholder="Minimal 6 karakter" />
+                    </label>
+                    <label class="block">
+                      <span class="block text-sm font-bold text-slate-700 mb-1">Konfirmasi Password</span>
+                      <input v-model="forgotPasswordForm.confirmPassword" class="field" type="password" required placeholder="Ulangi password baru" />
+                    </label>
+                  </div>
+                </template>
+                <div class="flex flex-col sm:flex-row justify-end gap-2 pt-3 border-t border-slate-200">
+                  <button type="button" class="btn btn-ghost" @click="closeModal">Batal</button>
+                  <button class="btn btn-primary" :disabled="modalLoading">{{ modalLoading ? 'Memproses...' : (forgotPasswordStep === 'request' ? 'Kirim Kode' : 'Perbarui Password') }}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </template>
+
+    <template v-else>
+      <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+        <div v-if="sidebarOpen" class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden no-print" @click="sidebarOpen = false"></div>
+        <aside class="sidebar fixed z-40 inset-y-0 left-0 w-[280px] transform transition-transform lg:static lg:translate-x-0 no-print" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
+          <div class="h-full flex flex-col p-4">
+            <div class="flex items-center justify-between gap-3 p-2">
+              <div class="flex items-center gap-3">
+                <img
+                  src="https://upload-file.applicationservice.id/uploads/file-1783326675201415958-geminigeneratedimage7xk2af7xk2af7xk2copy.png"
+                  alt="J4LS Academy"
+                  class="h-10 w-10 rounded-lg object-cover bg-white/5"
+                />
+                <div>
+                  <p class="font-black text-white">J4LS ACADEMY</p>
+                  <p class="text-xs text-kampus-100">Portal Akademik</p>
+                </div>
+              </div>
+              <button class="lg:hidden h-9 w-9 rounded-lg bg-white/10" @click="sidebarOpen = false">x</button>
+            </div>
+
+            <nav class="mt-5 space-y-1 overflow-y-auto">
+              <button v-for="item in menuItems" :key="item.key" class="nav-item" :class="activeView === item.key ? 'nav-active' : ''" @click="setView(item.key)">
+                <span class="w-6 text-center">{{ item.icon }}</span>
+                <span class="font-semibold">{{ item.label }}</span>
+              </button>
+            </nav>
+
+            <div class="mt-auto space-y-2">
+              <button v-if="canCreate('announcement')" class="btn btn-soft w-full" @click="openModal('announcement')">Pengumuman</button>
+              <button class="btn w-full bg-white/10 text-white hover:bg-white/15" @click="logout">Keluar</button>
+            </div>
+          </div>
+        </aside>
+
+        <main class="min-w-0">
+          <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 no-print">
+            <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <button class="lg:hidden h-10 w-10 rounded-lg border border-slate-200 bg-white" @click="sidebarOpen = true">☰</button>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold uppercase tracking-wide text-kampus-700">{{ subtitle }}</p>
+                  <h1 class="text-xl sm:text-2xl font-black truncate">{{ pageTitle }}</h1>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="btn btn-ghost hidden sm:inline-flex" @click="refreshAll">Muat Ulang</button>
+                <button class="btn btn-primary" @click="primaryAction.handler">{{ primaryAction.label }}</button>
+              </div>
+            </div>
+          </header>
+
+          <section class="px-4 sm:px-6 py-6 space-y-6">
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div v-for="card in statCards" :key="card.label" class="mini-card p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm text-slate-500">{{ card.label }}</p>
+                    <p class="mt-2 text-2xl font-black">{{ card.value }}</p>
+                  </div>
+                  <span class="h-10 w-10 rounded-lg grid place-items-center font-black" :class="card.className">{{ card.icon }}</span>
+                </div>
+                <p class="mt-3 text-sm text-slate-500">{{ card.caption }}</p>
+              </div>
+            </div>
+
+            <div v-if="activeView === 'dashboard'" class="grid xl:grid-cols-[1.1fr_0.9fr] gap-6">
+              <section class="panel p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-black">Ringkasan Hari Ini</h2>
+                    <p class="text-sm text-slate-500">{{ dashboardNote }}</p>
+                  </div>
+                </div>
+                <div class="mt-5 grid sm:grid-cols-2 gap-3">
+                  <button class="mini-card p-4 text-left hover:border-kampus-500 transition" @click="setView('krs')">
+                    <p class="font-black">Cek KRS</p>
+                    <p class="text-sm text-slate-500 mt-1">Lihat pengajuan dan status validasi.</p>
+                  </button>
+                  <button class="mini-card p-4 text-left hover:border-kampus-500 transition" @click="setView('mata_kuliah')">
+                    <p class="font-black">Mata Kuliah</p>
+                    <p class="text-sm text-slate-500 mt-1">Pantau mata kuliah dan dosen pengampu.</p>
+                  </button>
+                  <button class="mini-card p-4 text-left hover:border-kampus-500 transition" @click="setView('nilai')">
+                    <p class="font-black">Nilai</p>
+                    <p class="text-sm text-slate-500 mt-1">Input dan lihat hasil penilaian.</p>
+                  </button>
+                  <button class="mini-card p-4 text-left hover:border-kampus-500 transition" @click="setView('rapor')">
+                    <p class="font-black">Rapor</p>
+                    <p class="text-sm text-slate-500 mt-1">Cetak laporan akademik mahasiswa.</p>
+                  </button>
+                </div>
+              </section>
+
+              <section class="panel p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-black">Pengumuman Terbaru</h2>
+                    <p class="text-sm text-slate-500">Informasi yang relevan dengan role Anda.</p>
+                  </div>
+                  <button class="btn btn-ghost" @click="setView('pengumuman')">Semua</button>
+                </div>
+                <div class="mt-5 space-y-3">
+                  <article v-for="item in announcements.slice(0, 4)" :key="item.id" class="mini-card p-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-black">{{ item.title }}</h3>
+                      <span class="badge bg-slate-100 text-slate-600">{{ audienceLabel(item.audience) }}</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-600">{{ item.content }}</p>
+                    <a v-if="item.attachmentUrl" :href="item.attachmentUrl" target="_blank" class="mt-3 inline-flex text-sm font-bold text-kampus-700">
+                      Buka file lampiran
+                    </a>
+                    <p class="mt-2 text-xs text-slate-400">{{ formatDate(item.createdAt) }}</p>
+                  </article>
+                  <empty-state v-if="announcements.length === 0" title="Belum ada pengumuman" text="Pengumuman kampus akan tampil di sini." />
+                </div>
+              </section>
+
+              <section class="panel p-5 xl:col-span-2">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-black">Chart Perkembangan Studi</h2>
+                    <p class="text-sm text-slate-500">Perbandingan KRS tervalidasi, nilai masuk, dan rata-rata nilai per periode.</p>
+                  </div>
+                  <button class="btn btn-ghost" @click="setView('perkembangan')">Detail</button>
+                </div>
+
+                <div v-if="studyProgressChart.length" class="mt-5 grid lg:grid-cols-[1fr_260px] gap-5">
+                  <div class="rounded-lg border border-slate-200 bg-white p-4">
+                    <div class="h-72 study-chart-grid flex items-end gap-3 sm:gap-5 overflow-x-auto pb-2">
+                      <div v-for="item in studyProgressChart" :key="item.key" class="min-w-[82px] flex-1 h-full flex flex-col justify-end">
+                        <div class="flex flex-1 items-end justify-center gap-2">
+                          <div class="w-5 sm:w-7 rounded-t bg-kampus-500 study-chart-bar" :style="{ height: item.validatedHeight + '%' }" :title="'KRS tervalidasi: ' + item.validated"></div>
+                          <div class="w-5 sm:w-7 rounded-t bg-blue-500 study-chart-bar" :style="{ height: item.gradedHeight + '%' }" :title="'Nilai masuk: ' + item.graded"></div>
+                        </div>
+                        <div class="mt-3 text-center">
+                          <p class="text-xs font-black text-slate-800">{{ item.label }}</p>
+                          <p class="text-[11px] text-slate-500">{{ item.period }}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-3 text-xs text-slate-600">
+                      <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded bg-kampus-500"></span>KRS tervalidasi</span>
+                      <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded bg-blue-500"></span>Nilai masuk</span>
+                    </div>
+                  </div>
+
+                  <div class="space-y-3">
+                    <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                      <p class="text-sm text-slate-500">Periode terbaru</p>
+                      <p class="mt-1 text-xl font-black">{{ latestStudyProgress.label }}</p>
+                      <p class="text-sm text-slate-500">{{ latestStudyProgress.period }}</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                      <p class="text-sm text-slate-500">Rata-rata nilai</p>
+                      <p class="mt-1 text-2xl font-black text-blue-700">{{ latestStudyProgress.averageText }}</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                      <p class="text-sm text-slate-500">Progress penilaian</p>
+                      <p class="mt-1 text-2xl font-black text-kampus-700">{{ latestStudyProgress.completion }}%</p>
+                      <p class="mt-1 text-xs text-slate-500">{{ latestStudyProgress.graded }} dari {{ latestStudyProgress.submitted }} KRS sudah dinilai</p>
+                    </div>
+                  </div>
+                </div>
+
+                <empty-state v-else title="Belum ada data perkembangan" text="Chart akan muncul setelah ada pengajuan KRS atau input nilai." />
+              </section>
+            </div>
+
+            <section v-if="activeView === 'kelas'" class="panel">
+              <list-header title="Kelola Kelas" text="Data kelas, tahun akademik, semester, dan dosen wali.">
+                <button v-if="isAdmin" class="btn btn-primary" @click="openModal('class')">Tambah Kelas</button>
+              </list-header>
+              <div class="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+                <article v-for="item in classes" :key="item.id" class="mini-card p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="font-black">{{ item.name }}</h3>
+                      <p class="text-sm text-slate-500">{{ item.academicYear }} - {{ item.semester }}</p>
+                      <p class="mt-2 text-sm text-slate-600">{{ item.description || 'Belum ada deskripsi.' }}</p>
+                      <p class="mt-2 text-xs text-slate-500">Dosen wali: {{ item.advisor?.fullName || '-' }}</p>
+                    </div>
+                  </div>
+                  <div v-if="isAdmin" class="mt-4 flex gap-2">
+                    <button class="btn btn-ghost" @click="openModal('class', item)">Ubah</button>
+                    <button class="btn btn-danger" @click="deleteItem('classes', item.id)">Hapus</button>
+                  </div>
+                </article>
+                <empty-state v-if="classes.length === 0" title="Belum ada kelas" text="Tambahkan kelas untuk mulai mengatur akademik." />
+              </div>
+            </section>
+
+            <section v-if="activeView === 'prodi'" class="panel">
+              <list-header title="Kelola Prodi" text="Buat program studi terlebih dahulu, lalu pilih Prodi saat membuat akun.">
+                <button v-if="isAdmin" class="btn btn-primary" @click="openModal('programStudy')">Tambah Prodi</button>
+              </list-header>
+              <div class="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+                <article v-for="item in programStudies" :key="item.id" class="mini-card p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="badge" :class="item.isActive ? 'bg-kampus-50 text-kampus-700' : 'bg-slate-100 text-slate-600'">{{ item.isActive ? 'Aktif' : 'Nonaktif' }}</span>
+                      <h3 class="mt-3 font-black">{{ item.name }}</h3>
+                      <p class="text-sm text-slate-500">{{ item.code }}</p>
+                      <p class="mt-2 text-sm text-slate-600">{{ item.faculty || 'Fakultas belum diisi' }}</p>
+                    </div>
+                  </div>
+                  <div v-if="isAdmin" class="mt-4 flex gap-2">
+                    <button class="btn btn-ghost" @click="openModal('programStudy', item)">Ubah</button>
+                    <button class="btn btn-danger" @click="deleteItem('programStudies', item.id)">Hapus</button>
+                  </div>
+                </article>
+                <empty-state v-if="programStudies.length === 0" title="Belum ada Prodi" text="Tambahkan Prodi agar akun mahasiswa dan dosen bisa memilih program studi." />
+              </div>
+            </section>
+
+            <section v-if="activeView === 'mahasiswa'" class="panel">
+              <list-header title="Kelola Pengguna" text="Data akun admin, dosen, dan mahasiswa yang terdaftar di sistem.">
+                <div v-if="isAdmin" class="flex flex-col sm:flex-row gap-2">
+                  <button class="btn btn-ghost" @click="downloadUserTemplate">Template Excel</button>
+                  <label class="btn btn-soft cursor-pointer">
+                    Import Excel
+                    <input class="hidden" type="file" accept=".xlsx,.xls" @change="importUsersExcel" />
+                  </label>
+                  <button class="btn btn-primary" @click="openModal('user')">Tambah Pengguna</button>
+                </div>
+              </list-header>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Pengguna</th>
+                      <th>Role</th>
+                      <th>Nomor Induk</th>
+                      <th>Program Studi</th>
+                      <th>Email</th>
+                      <th v-if="isAdmin">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="item in users" :key="item.id">
+                      <td><strong class="text-slate-900">{{ item.fullName }}</strong><br><span class="text-xs text-slate-500">@{{ item.username }}</span></td>
+                      <td><span class="badge bg-slate-100 text-slate-700">{{ roleName(item.role) }}</span></td>
+                      <td>{{ item.nim || item.nidn || '-' }}</td>
+                      <td>{{ userProgramStudyName(item) }}</td>
+                      <td>{{ item.email || '-' }}</td>
+                      <td v-if="isAdmin">
+                        <div class="flex gap-2">
+                          <button class="btn btn-ghost" @click="openModal('user', item)">Ubah</button>
+                          <button class="btn btn-danger" @click="deleteItem('users', item.id)">Hapus</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <empty-state v-if="users.length === 0" title="Belum ada pengguna" text="Data pengguna akan tampil setelah akun dibuat." />
+            </section>
+
+            <section v-if="activeView === 'mata_kuliah'" class="panel">
+              <list-header :title="isMahasiswa ? 'Mata Kuliah Saya' : 'Kelola Mata Kuliah'" text="Daftar mata kuliah, SKS, semester, dan dosen pengampu.">
+                <button v-if="isAdmin" class="btn btn-primary" @click="openModal('course')">Tambah MK</button>
+              </list-header>
+              <div class="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+                <article v-for="item in courseCards" :key="item.id" class="mini-card p-4 cursor-pointer hover:border-kampus-500 transition" tabindex="0" @click="openCourseDetail(item)" @keydown.enter="openCourseDetail(item)">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="badge bg-kampus-50 text-kampus-700">{{ item.code }}</span>
+                      <h3 class="mt-3 font-black">{{ item.name }}</h3>
+                      <p class="text-sm text-slate-500">{{ item.credits }} SKS - Semester {{ item.semester }}</p>
+                      <p class="mt-2 text-sm text-slate-600">Dosen: {{ item.lecturer?.fullName || 'Belum diatur' }}</p>
+                      <p class="mt-3 text-sm font-bold text-kampus-700">Buka detail perkuliahan</p>
+                    </div>
+                  </div>
+                  <div v-if="isAdmin" class="mt-4 flex gap-2">
+                    <button class="btn btn-ghost" @click.stop="openModal('course', item)">Ubah</button>
+                    <button class="btn btn-danger" @click.stop="deleteItem('courses', item.id)">Hapus</button>
+                  </div>
+                </article>
+                <empty-state v-if="courseCards.length === 0" title="Belum ada mata kuliah" text="Mata kuliah akan tampil setelah KRS diajukan dan tidak ditolak." />
+              </div>
+            </section>
+
+            <section v-if="activeView === 'course_detail'" class="grid xl:grid-cols-[1fr_320px] gap-6">
+              <div class="panel">
+                <list-header :title="selectedCourse?.name || 'Detail Mata Kuliah'" :text="selectedCourse ? `${selectedCourse.code} - ${selectedCourse.credits} SKS - Semester ${selectedCourse.semester}` : 'Pilih mata kuliah terlebih dahulu.'">
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <button class="btn btn-ghost" @click="setView('mata_kuliah')">Kembali</button>
+                    <button v-if="canManageSelectedCourse" class="btn btn-primary" @click="openModal('activity')">Tambah Aktivitas</button>
+                  </div>
+                </list-header>
+
+                <div class="p-5 space-y-4">
+                  <div v-if="courseActivityLoading" class="text-sm text-slate-500">Memuat aktivitas...</div>
+                  <article v-for="item in courseActivities" :key="item.id" class="mini-card p-4">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="badge" :class="activityTypeClass(item.type)">{{ activityTypeLabel(item.type) }}</span>
+                          <span v-if="!item.isPublished" class="badge bg-slate-100 text-slate-600">Draft</span>
+                          <span v-if="item.dueAt" class="text-xs font-bold text-slate-500">Batas: {{ formatDateTime(item.dueAt) }}</span>
+                        </div>
+                        <h3 class="mt-3 text-lg font-black">{{ item.title }}</h3>
+                        <p v-if="item.description" class="mt-2 text-sm text-slate-600">{{ item.description }}</p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                          <a v-if="item.resourceUrl" :href="item.resourceUrl" target="_blank" class="btn btn-soft">Buka Materi</a>
+                          <a v-if="item.youtubeUrl" :href="item.youtubeUrl" target="_blank" class="btn btn-ghost">Buka YouTube</a>
+                        </div>
+                        <div v-if="youtubeEmbedUrl(item.youtubeUrl)" class="mt-4 aspect-video overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+                          <iframe class="h-full w-full" :src="youtubeEmbedUrl(item.youtubeUrl)" title="Video pembelajaran" allowfullscreen></iframe>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col gap-2 lg:min-w-[170px]">
+                        <button v-if="isMahasiswa && canRespondToActivity(item)" class="btn btn-primary" @click="openModal('activityResponse', item)">
+                          {{ item.type === 'absensi' ? 'Isi Absensi' : (item.myResponse ? 'Ubah Respons' : 'Kirim Respons') }}
+                        </button>
+                        <button v-if="canManageSelectedCourse" class="btn btn-ghost" @click="openModal('activity', item)">Ubah</button>
+                        <button v-if="canManageSelectedCourse" class="btn btn-danger" @click="deleteActivity(item)">Hapus</button>
+                      </div>
+                    </div>
+
+                    <div v-if="isMahasiswa" class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                      <p class="text-sm font-black">Status Saya</p>
+                      <p class="mt-1 text-sm text-slate-600">{{ studentActivityStatus(item) }}</p>
+                      <a v-if="item.myResponse?.fileUrl" :href="item.myResponse.fileUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Buka file respons</a>
+                      <p v-if="item.myResponse?.feedback" class="mt-2 text-sm text-slate-600">Feedback: {{ item.myResponse.feedback }}</p>
+                      <p v-if="item.myResponse?.score !== null && item.myResponse?.score !== undefined" class="mt-1 text-sm font-bold text-slate-800">Nilai: {{ item.myResponse.score }}</p>
+                    </div>
+
+                    <div v-if="canManageSelectedCourse" class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                      <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm font-black">Respons Mahasiswa</p>
+                        <span class="text-xs font-bold text-slate-500">{{ item.responseCount }} respons</span>
+                      </div>
+                      <div class="mt-3 space-y-2">
+                        <div v-for="response in pagedResponsesByActivity[item.id] || []" :key="response.id" class="rounded-lg bg-white border border-slate-200 p-3">
+                          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                            <div class="flex items-start gap-3 min-w-0">
+                              <div v-if="response.photoUrl" class="shrink-0">
+                                <img :src="response.photoUrl" alt="Thumbnail foto absensi mahasiswa" class="h-[72px] w-[72px] rounded-lg border border-slate-200 object-cover" />
+                              </div>
+                              <div class="min-w-0">
+                              <p class="font-black">{{ response.student?.fullName || '-' }}</p>
+                              <p class="text-xs text-slate-500">{{ response.student?.nim || '-' }} - {{ formatDateTime(response.updatedAt) }}</p>
+                              <p v-if="response.responseText" class="mt-2 text-sm text-slate-600">{{ response.responseText }}</p>
+                              <a v-if="response.fileUrl" :href="response.fileUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Buka file</a>
+                              <a v-if="response.photoUrl" :href="response.photoUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Lihat foto</a>
+                              <p v-if="response.locationLabel" class="mt-2 text-sm text-slate-600">
+                                Lokasi: {{ response.locationLabel }}
+                                <span v-if="response.latitude !== null && response.longitude !== null">({{ response.latitude }}, {{ response.longitude }})</span>
+                              </p>
+                              <p v-if="response.feedback" class="mt-2 text-sm text-slate-600">Feedback: {{ response.feedback }}</p>
+                              <p v-if="response.score !== null && response.score !== undefined" class="mt-1 text-sm font-bold text-slate-800">Nilai: {{ response.score }}</p>
+                              </div>
+                            </div>
+                            <button class="btn btn-ghost" @click="openModal('activityReview', response)">Review</button>
+                          </div>
+                        </div>
+                        <button
+                          v-if="(pagedResponsesByActivity[item.id] || []).length < item.responses.length"
+                          class="btn btn-ghost"
+                          @click="showMoreResponses(item.id)"
+                        >
+                          Muat Lagi Respons
+                        </button>
+                        <p v-if="item.responses.length === 0" class="text-sm text-slate-500">Belum ada respons mahasiswa.</p>
+                      </div>
+                    </div>
+                  </article>
+                  <empty-state v-if="!courseActivityLoading && courseActivities.length === 0" title="Belum ada aktivitas" text="Materi, video, absensi, tugas, UTS, dan UAS akan tampil di sini." />
+                </div>
+              </div>
+
+              <aside class="panel p-5">
+                <h2 class="text-lg font-black">Ringkasan Kelas</h2>
+                <p class="mt-1 text-sm text-slate-500">Aktivitas yang tersedia untuk mata kuliah ini.</p>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p class="text-xs text-slate-500">Materi</p>
+                    <p class="text-2xl font-black">{{ activitySummary.materi }}</p>
+                  </div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p class="text-xs text-slate-500">Video</p>
+                    <p class="text-2xl font-black">{{ activitySummary.video }}</p>
+                  </div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p class="text-xs text-slate-500">Absensi</p>
+                    <p class="text-2xl font-black">{{ activitySummary.absensi }}</p>
+                  </div>
+                  <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p class="text-xs text-slate-500">Evaluasi</p>
+                    <p class="text-2xl font-black">{{ activitySummary.evaluasi }}</p>
+                  </div>
+                </div>
+                <div class="mt-4 rounded-lg border border-slate-200 bg-white p-4">
+                  <p class="text-sm font-black">Dosen Pengampu</p>
+                  <p class="mt-1 text-sm text-slate-600">{{ selectedCourse?.lecturer?.fullName || 'Belum diatur' }}</p>
+                </div>
+              </aside>
+            </section>
+
+            <section v-if="activeView === 'krs'" class="panel">
+              <list-header :title="isMahasiswa ? 'Pengajuan KRS PDF' : 'Validasi KRS PDF'" :text="isMahasiswa ? 'Unggah file PDF KRS dan pantau statusnya.' : 'Periksa KRS yang diajukan mahasiswa.'">
+                <button v-if="canCreate('krs')" class="btn btn-primary" @click="openModal('krs')">Ajukan KRS</button>
+              </list-header>
+              <div class="p-5 grid lg:grid-cols-2 gap-3">
+                <article v-for="item in submissions" :key="item.id" class="mini-card p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-black">{{ item.student?.fullName || '-' }}</h3>
+                        <span class="badge" :class="statusClass(item.status)">{{ submissionLabel(item.status) }}</span>
+                      </div>
+                      <p class="mt-2 text-sm text-slate-600">{{ item.course?.name || '-' }}</p>
+                      <p class="text-sm text-slate-500">{{ item.classGroup?.name || '-' }} - Semester {{ item.semester }} - {{ item.academicYear }}</p>
+                      <p v-if="item.note" class="mt-2 text-sm text-slate-500">Catatan: {{ item.note }}</p>
+                      <a v-if="item.pdfPath" :href="item.pdfPath" target="_blank" class="mt-3 inline-flex text-sm font-bold text-kampus-700">Buka PDF KRS</a>
+                    </div>
+                  </div>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <button v-if="canValidateKrs()" class="btn btn-soft" @click="validateKrs(item, 'validated')">Validasi</button>
+                    <button v-if="canValidateKrs()" class="btn btn-danger" @click="validateKrs(item, 'rejected')">Tolak</button>
+                    <button v-if="canDelete('krs')" class="btn btn-ghost" @click="deleteItem('krs', item.id)">Hapus</button>
+                  </div>
+                </article>
+                <empty-state v-if="submissions.length === 0" title="Belum ada KRS" text="Pengajuan KRS PDF akan tampil di sini." />
+              </div>
+            </section>
+
+            <section v-if="activeView === 'nilai'" class="panel">
+              <list-header title="Manajemen Nilai" text="Kelola nilai dari KRS yang sudah divalidasi. Bobot: Kehadiran 15%, Tugas 25%, UTS 30%, UAS 30%.">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <button v-if="canCreate('grade')" class="btn btn-ghost" @click="exportGradeRecap">Export Rekap</button>
+                  <button v-if="canCreate('grade')" class="btn btn-primary" @click="openModal('grade')">Input Nilai</button>
+                </div>
+              </list-header>
+              <div class="p-5 space-y-4">
+                <div class="grid md:grid-cols-4 gap-3">
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">KRS Tervalidasi</p>
+                    <p class="mt-2 text-2xl font-black">{{ gradeSummary.total }}</p>
+                  </div>
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Sudah Dinilai</p>
+                    <p class="mt-2 text-2xl font-black text-kampus-700">{{ gradeSummary.graded }}</p>
+                  </div>
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Belum Dinilai</p>
+                    <p class="mt-2 text-2xl font-black text-amber-700">{{ gradeSummary.ungraded }}</p>
+                  </div>
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Rata-rata</p>
+                    <p class="mt-2 text-2xl font-black text-blue-700">{{ gradeSummary.average }}</p>
+                  </div>
+                </div>
+
+                <div class="mini-card p-4 grid md:grid-cols-4 gap-3">
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Cari mahasiswa</span>
+                    <input v-model="gradeFilters.search" class="field mt-1" placeholder="Nama atau NIM" />
+                  </label>
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Mata kuliah</span>
+                    <select v-model="gradeFilters.courseId" class="field mt-1">
+                      <option value="">Semua mata kuliah</option>
+                      <option v-for="item in visibleCourses" :key="item.id" :value="item.id">{{ item.code }} - {{ item.name }}</option>
+                    </select>
+                  </label>
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Kelas</span>
+                    <select v-model="gradeFilters.classId" class="field mt-1">
+                      <option value="">Semua kelas</option>
+                      <option v-for="item in classes" :key="item.id" :value="item.id">{{ item.name }}</option>
+                    </select>
+                  </label>
+                  <label class="block">
+                    <span class="text-sm font-bold text-slate-700">Status nilai</span>
+                    <select v-model="gradeFilters.status" class="field mt-1">
+                      <option value="all">Semua</option>
+                      <option value="graded">Sudah dinilai</option>
+                      <option value="ungraded">Belum dinilai</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mahasiswa</th>
+                      <th>Mata Kuliah</th>
+                      <th>Kelas</th>
+                      <th>Komponen</th>
+                      <th>Hasil</th>
+                      <th>Status</th>
+                      <th v-if="canCreate('grade')">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in filteredGradeRows" :key="row.submission.id">
+                      <td>
+                        <strong class="text-slate-900">{{ row.student?.fullName || '-' }}</strong>
+                        <br><span class="text-xs text-slate-500">{{ row.student?.nim || '-' }} - {{ userProgramStudyName(row.student) }}</span>
+                      </td>
+                      <td>
+                        <strong class="text-slate-900">{{ row.course?.name || '-' }}</strong>
+                        <br><span class="text-xs text-slate-500">{{ row.course?.code || '-' }} - {{ row.course?.credits || 0 }} SKS</span>
+                      </td>
+                      <td>{{ row.classGroup?.name || '-' }}</td>
+                      <td>
+                        <div v-if="row.grade" class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                          <span>Hadir: <strong>{{ row.grade.attendanceScore }}</strong></span>
+                          <span>Tugas: <strong>{{ row.grade.assignmentScore }}</strong></span>
+                          <span>UTS: <strong>{{ row.grade.midtermScore }}</strong></span>
+                          <span>UAS: <strong>{{ row.grade.finalScore }}</strong></span>
+                        </div>
+                        <span v-else class="text-sm text-slate-400">Belum ada komponen nilai</span>
+                      </td>
+                      <td>
+                        <span v-if="row.grade" class="badge" :class="gradeBadgeClass(row.grade.gradeLetter)">{{ row.grade.totalScore }} - {{ row.grade.gradeLetter }}</span>
+                        <span v-else class="text-sm text-slate-400">-</span>
+                      </td>
+                      <td>
+                        <span class="badge" :class="row.grade ? 'bg-kampus-50 text-kampus-700' : 'bg-amber-50 text-amber-700'">
+                          {{ row.grade ? 'Sudah dinilai' : 'Belum dinilai' }}
+                        </span>
+                      </td>
+                      <td v-if="canCreate('grade')">
+                        <div class="flex gap-2">
+                          <button class="btn btn-ghost" @click="openGradeForSubmission(row.submission)">{{ row.grade ? 'Ubah' : 'Input' }}</button>
+                          <button v-if="row.grade" class="btn btn-danger" @click="deleteItem('grades', row.grade.id)">Hapus</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <empty-state v-if="filteredGradeRows.length === 0" title="Belum ada data nilai" text="Validasi KRS terlebih dahulu, lalu input nilai dari halaman ini." />
+            </section>
+
+            <section v-if="activeView === 'perkembangan'" class="grid xl:grid-cols-[1fr_360px] gap-6">
+              <div class="panel p-5">
+                <h2 class="text-lg font-black">Perkembangan Kuliah</h2>
+                <p class="text-sm text-slate-500">Ringkasan progres akademik berdasarkan data yang sudah masuk.</p>
+                <div class="mt-6 space-y-5">
+                  <div v-for="item in progressBars" :key="item.label">
+                    <div class="flex items-center justify-between gap-3 text-sm">
+                      <span class="font-bold">{{ item.label }}</span>
+                      <span class="text-slate-500">{{ item.value }}</span>
+                    </div>
+                    <div class="mt-2 h-3 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full bg-kampus-500" :style="{ width: item.percent + '%' }"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel p-5">
+                <h2 class="text-lg font-black">Fokus Akademik</h2>
+                <div class="mt-4 space-y-3">
+                  <div class="mini-card p-4">
+                    <p class="font-black">KRS pending</p>
+                    <p class="text-2xl font-black mt-2">{{ summary.pendingKrs || summary.submissionsAwaitingValidation || 0 }}</p>
+                  </div>
+                  <div class="mini-card p-4">
+                    <p class="font-black">Rata-rata nilai</p>
+                    <p class="text-2xl font-black mt-2">{{ averageGrade }}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section v-if="activeView === 'pengumuman'" class="panel">
+              <list-header title="Pengumuman Akademik" text="Informasi kampus untuk admin, dosen, mahasiswa, atau semua pengguna.">
+                <button v-if="canCreate('announcement')" class="btn btn-primary" @click="openModal('announcement')">Tambah</button>
+              </list-header>
+              <div class="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+                <article v-for="item in announcements" :key="item.id" class="mini-card p-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-black">{{ item.title }}</h3>
+                    <span class="badge bg-slate-100 text-slate-600">{{ audienceLabel(item.audience) }}</span>
+                  </div>
+                  <p class="mt-3 text-sm text-slate-600">{{ item.content }}</p>
+                  <div v-if="item.attachmentUrl" class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p class="text-xs font-bold uppercase tracking-wide text-slate-500">File Lampiran</p>
+                    <a :href="item.attachmentUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">
+                      {{ item.attachmentName || 'Buka file lampiran' }}
+                    </a>
+                  </div>
+                  <p class="mt-3 text-xs text-slate-400">{{ formatDate(item.createdAt) }}</p>
+                  <div v-if="canCreate('announcement')" class="mt-4 flex gap-2">
+                    <button class="btn btn-ghost" @click="openModal('announcement', item)">Ubah</button>
+                    <button class="btn btn-danger" @click="deleteItem('announcements', item.id)">Hapus</button>
+                  </div>
+                </article>
+                <empty-state v-if="announcements.length === 0" title="Belum ada pengumuman" text="Buat pengumuman baru untuk menampilkan informasi kampus." />
+              </div>
+            </section>
+
+            <section v-if="activeView === 'rapor'" class="grid xl:grid-cols-[1fr_340px] gap-6" id="print-area">
+              <div class="panel p-5">
+                <div class="no-print flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-black">Rapor & PDF</h2>
+                    <p class="text-sm text-slate-500">Laporan nilai dan status KRS mahasiswa.</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <select v-model="reportStudentId" class="field sm:w-64">
+                      <option v-for="item in reportStudentOptions" :key="item.id" :value="item.id">{{ item.fullName }}</option>
+                    </select>
+                    <button class="btn btn-ghost" @click="loadReport">Muat</button>
+                    <button class="btn btn-primary" @click="printReport">Cetak PDF</button>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid md:grid-cols-[1fr_280px] gap-4">
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Mahasiswa</p>
+                    <h3 class="mt-1 text-2xl font-black">{{ report.student?.fullName || user?.fullName }}</h3>
+                    <p class="text-slate-500">{{ report.student?.nim || user?.nim || '-' }} - {{ userProgramStudyName(report.student || user) }}</p>
+                  </div>
+                  <div class="grid grid-cols-3 md:grid-cols-1 gap-2">
+                    <div class="mini-card p-3">
+                      <p class="text-xs text-slate-500">IPK</p>
+                      <p class="text-xl font-black">{{ report.ipk || summary.ipk || 0 }}</p>
+                    </div>
+                    <div class="mini-card p-3">
+                      <p class="text-xs text-slate-500">SKS</p>
+                      <p class="text-xl font-black">{{ report.totalSks || 0 }}</p>
+                    </div>
+                    <div class="mini-card p-3">
+                      <p class="text-xs text-slate-500">Disetujui</p>
+                      <p class="text-xl font-black">{{ report.validatedCount || 0 }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5 table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Mata Kuliah</th>
+                        <th>Kelas</th>
+                        <th>Nilai</th>
+                        <th>Huruf</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="item in report.transcript" :key="item.id">
+                        <td><strong class="text-slate-900">{{ item.course?.name || '-' }}</strong></td>
+                        <td>{{ item.classGroup?.name || '-' }}</td>
+                        <td>{{ item.grade?.totalScore || '-' }}</td>
+                        <td><span class="badge bg-blue-50 text-blue-700">{{ item.grade?.gradeLetter || '-' }}</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <empty-state v-if="report.transcript.length === 0" title="Belum ada rapor" text="Nilai akan tampil setelah dosen melakukan input." />
+              </div>
+
+              <aside class="panel p-5 no-print">
+                <h2 class="text-lg font-black">Status KRS</h2>
+                <div class="mt-4 space-y-3">
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Pending</p>
+                    <p class="text-2xl font-black">{{ report.pendingCount || 0 }}</p>
+                  </div>
+                  <div class="mini-card p-4">
+                    <p class="text-sm text-slate-500">Ditolak</p>
+                    <p class="text-2xl font-black">{{ report.rejectedCount || 0 }}</p>
+                  </div>
+                  <button class="btn btn-primary w-full" @click="printReport">Cetak / Simpan PDF</button>
+                </div>
+              </aside>
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <div v-if="modalType" class="fixed inset-0 z-50 bg-slate-900/55 p-3 sm:p-6 flex items-end sm:items-center justify-center no-print" @click.self="closeModal">
+        <div class="panel w-full max-w-3xl overflow-hidden">
+          <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-kampus-700">{{ modalSubtitle }}</p>
+              <h2 class="text-xl font-black">{{ modalTitle }}</h2>
+            </div>
+            <button class="h-10 w-10 rounded-lg border border-slate-200 bg-white" @click="closeModal">x</button>
+          </div>
+
+          <form class="modal-body p-5 space-y-4" @submit.prevent="saveModal">
+            <template v-if="modalType === 'class'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Nama Kelas"><input v-model="form.name" class="field" required placeholder="Contoh: TI-2A" /></field>
+                <field label="Tahun Akademik"><input v-model="form.academicYear" class="field" required placeholder="2025/2026" /></field>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Semester">
+                  <select v-model="form.semester" class="field">
+                    <option value="Ganjil">Ganjil</option>
+                    <option value="Genap">Genap</option>
+                  </select>
+                </field>
+                <field label="Dosen Wali">
+                  <select v-model="form.advisorId" class="field">
+                    <option value="">Belum dipilih</option>
+                    <option v-for="item in dosenList" :key="item.id" :value="item.id">{{ item.fullName }}</option>
+                  </select>
+                </field>
+              </div>
+              <field label="Deskripsi"><textarea v-model="form.description" class="field" rows="3"></textarea></field>
+            </template>
+
+            <template v-else-if="modalType === 'user'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Nama Lengkap"><input v-model="form.fullName" class="field" required /></field>
+                <field v-if="editId" label="Username"><input v-model="form.username" class="field" required /></field>
+                <div v-else class="rounded-lg border border-kampus-100 bg-kampus-50 p-4">
+                  <p class="text-sm font-black text-kampus-700">Login dibuat otomatis</p>
+                  <p class="mt-2 text-sm text-slate-700">Username: <strong>{{ generatedUsernamePreview }}</strong></p>
+                  <p class="text-sm text-slate-700">Kata sandi: <strong>{{ generatedPasswordPreview }}</strong></p>
+                  <p class="mt-2 text-xs text-slate-500">Jika username sudah dipakai, sistem akan menambahkan angka otomatis.</p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Role">
+                  <select v-model="form.role" class="field">
+                    <option value="admin">Admin</option>
+                    <option value="dosen">Dosen</option>
+                    <option value="mahasiswa">Mahasiswa</option>
+                  </select>
+                </field>
+                <field label="Email"><input v-model="form.email" class="field" type="email" /></field>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <field label="NIM"><input v-model="form.nim" class="field" /></field>
+                <field label="NIDN"><input v-model="form.nidn" class="field" /></field>
+                <field label="Program Studi">
+                  <select v-model="form.programStudyId" class="field" :required="form.role !== 'admin'">
+                    <option value="">Belum dipilih</option>
+                    <option v-for="item in activeProgramStudies" :key="item.id" :value="item.id">{{ item.name }}</option>
+                  </select>
+                </field>
+              </div>
+              <field v-if="editId" label="Kata Sandi"><input v-model="form.password" class="field" type="password" placeholder="Kosongkan jika tidak diubah" /></field>
+            </template>
+
+            <template v-else-if="modalType === 'programStudy'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Kode Prodi"><input v-model="form.code" class="field" required placeholder="Contoh: PJKR" /></field>
+                <field label="Nama Prodi"><input v-model="form.name" class="field" required placeholder="Contoh: Pendidikan Jasmani, Kesehatan dan Rekreasi" /></field>
+              </div>
+              <field label="Fakultas"><input v-model="form.faculty" class="field" placeholder="Contoh: Fakultas Keguruan dan Ilmu Pendidikan" /></field>
+              <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700">
+                <input v-model="form.isActive" type="checkbox" class="h-4 w-4 rounded border-slate-300" />
+                Prodi aktif dan bisa dipilih saat membuat akun
+              </label>
+            </template>
+
+            <template v-else-if="modalType === 'course'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Kode MK"><input v-model="form.code" class="field" required /></field>
+                <field label="Nama MK"><input v-model="form.name" class="field" required /></field>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <field label="SKS"><input v-model="form.credits" class="field" type="number" min="1" /></field>
+                <field label="Semester"><input v-model="form.semester" class="field" type="number" min="1" /></field>
+                <field label="Dosen Pengampu">
+                  <select v-model="form.lecturerId" class="field">
+                    <option value="">Belum dipilih</option>
+                    <option v-for="item in dosenList" :key="item.id" :value="item.id">{{ item.fullName }}</option>
+                  </select>
+                </field>
+              </div>
+              <field label="Deskripsi"><textarea v-model="form.description" class="field" rows="3"></textarea></field>
+            </template>
+
+            <template v-else-if="modalType === 'activity'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Jenis Aktivitas">
+                  <select v-model="form.type" class="field">
+                    <option v-for="item in activityTypeOptions" :key="item.value" :value="item.value">{{ item.label }}</option>
+                  </select>
+                </field>
+                <field label="Judul"><input v-model="form.title" class="field" required placeholder="Contoh: Tugas Harian 1" /></field>
+              </div>
+              <field label="Deskripsi / Instruksi"><textarea v-model="form.description" class="field" rows="4" placeholder="Instruksi yang akan dilihat mahasiswa"></textarea></field>
+              <div v-if="form.type === 'materi'" class="grid sm:grid-cols-2 gap-4">
+                <field label="Upload Materi">
+                  <input class="field" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png" @change="onActivityFileChange" />
+                </field>
+                <field label="URL Materi"><input v-model="form.resourceUrl" class="field" placeholder="https://..." /></field>
+              </div>
+              <field v-if="form.type === 'video'" label="URL Video YouTube"><input v-model="form.youtubeUrl" class="field" placeholder="https://www.youtube.com/watch?v=..." /></field>
+              <div v-if="['tugas', 'uts', 'uas', 'absensi'].includes(form.type)" class="grid sm:grid-cols-2 gap-4">
+                <field label="Batas Waktu"><input v-model="form.dueAt" class="field" type="datetime-local" /></field>
+                <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700 sm:pt-8">
+                  <input v-model="form.isPublished" type="checkbox" class="h-4 w-4 rounded border-slate-300" />
+                  Publikasikan ke mahasiswa
+                </label>
+              </div>
+              <label v-else class="inline-flex items-center gap-2 text-sm font-bold text-slate-700">
+                <input v-model="form.isPublished" type="checkbox" class="h-4 w-4 rounded border-slate-300" />
+                Publikasikan ke mahasiswa
+              </label>
+            </template>
+
+            <template v-else-if="modalType === 'activityResponse'">
+              <div v-if="selectedActivity" class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <span class="badge" :class="activityTypeClass(selectedActivity.type)">{{ activityTypeLabel(selectedActivity.type) }}</span>
+                <h3 class="mt-3 font-black">{{ selectedActivity.title }}</h3>
+                <p v-if="selectedActivity.description" class="mt-2 text-sm text-slate-600">{{ selectedActivity.description }}</p>
+              </div>
+              <field :label="selectedActivity?.type === 'absensi' ? 'Catatan Absensi' : 'Jawaban / Catatan'">
+                <textarea v-model="form.responseText" class="field" rows="4" :placeholder="selectedActivity?.type === 'absensi' ? 'Contoh: Hadir tepat waktu' : 'Tulis jawaban atau catatan pengumpulan'"></textarea>
+              </field>
+              <div v-if="selectedActivity?.type === 'absensi'" class="grid sm:grid-cols-2 gap-4">
+                <field label="Status Kehadiran">
+                  <select v-model="form.status" class="field">
+                    <option value="present">Hadir</option>
+                    <option value="late">Terlambat</option>
+                  </select>
+                </field>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <p class="text-sm font-black text-slate-800">Lokasi Otomatis</p>
+                    <button type="button" class="btn btn-ghost" @click="captureAttendanceLocation" :disabled="locationLoading">
+                      {{ locationLoading ? 'Mengambil...' : 'Ambil Ulang' }}
+                    </button>
+                  </div>
+                  <p class="mt-2 text-sm text-slate-600">{{ activityResponseLocationText }}</p>
+                </div>
+              </div>
+              <div v-if="selectedActivity?.type === 'absensi'" class="grid sm:grid-cols-2 gap-4">
+                <field label="Foto Kehadiran">
+                  <input class="field" type="file" accept="image/*" capture="environment" @change="onAttendancePhotoChange" />
+                </field>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p class="text-sm font-black text-slate-800">Aturan Absensi</p>
+                  <p class="mt-2 text-sm text-slate-600">Lokasi diambil otomatis dari browser dan foto kehadiran wajib diunggah sebelum absensi bisa disimpan.</p>
+                  <a v-if="form.photoUrl" :href="form.photoUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Lihat foto yang sudah tersimpan</a>
+                </div>
+              </div>
+              <div v-else class="grid sm:grid-cols-2 gap-4">
+                <field label="Upload File Jawaban">
+                  <input class="field" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png" @change="onResponseFileChange" />
+                </field>
+                <field label="URL File Jawaban"><input v-model="form.fileUrl" class="field" placeholder="https://..." /></field>
+              </div>
+            </template>
+
+            <template v-else-if="modalType === 'activityReview'">
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm text-slate-500">Mahasiswa</p>
+                <h3 class="mt-1 font-black">{{ form.studentName || '-' }}</h3>
+                <p v-if="form.responseText" class="mt-2 text-sm text-slate-600">{{ form.responseText }}</p>
+                <a v-if="form.fileUrl" :href="form.fileUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Buka file respons</a>
+                <div v-if="form.photoUrl" class="mt-3">
+                  <img :src="form.photoUrl" alt="Foto absensi mahasiswa" class="h-48 w-full rounded-lg border border-slate-200 object-cover" />
+                  <a :href="form.photoUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">Buka foto absensi</a>
+                </div>
+                <p v-if="form.locationLabel" class="mt-3 text-sm text-slate-600">
+                  Lokasi: {{ form.locationLabel }}
+                  <span v-if="form.latitude !== '' && form.longitude !== ''">({{ form.latitude }}, {{ form.longitude }})</span>
+                </p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Nilai"><input v-model="form.score" class="field" type="number" min="0" max="100" /></field>
+              </div>
+              <field label="Feedback"><textarea v-model="form.feedback" class="field" rows="4" placeholder="Catatan untuk mahasiswa"></textarea></field>
+            </template>
+
+            <template v-else-if="modalType === 'krs'">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Kelas">
+                  <select v-model="form.classId" class="field" required>
+                    <option v-for="item in classes" :key="item.id" :value="item.id">{{ item.name }}</option>
+                  </select>
+                </field>
+                <field label="Mata Kuliah">
+                  <select v-model="form.courseId" class="field" required>
+                    <option v-for="item in visibleCourses" :key="item.id" :value="item.id">{{ item.code }} - {{ item.name }}</option>
+                  </select>
+                </field>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <field label="Semester"><input v-model="form.semester" class="field" type="number" min="1" required /></field>
+                <field label="Tahun Akademik"><input v-model="form.academicYear" class="field" required placeholder="2025/2026" /></field>
+              </div>
+              <field label="File PDF KRS"><input class="field" type="file" accept="application/pdf" @change="onFileChange" /></field>
+              <field label="Catatan"><textarea v-model="form.note" class="field" rows="3"></textarea></field>
+            </template>
+
+            <template v-else-if="modalType === 'grade'">
+              <field label="KRS Mahasiswa">
+                <select v-model="form.krsSubmissionId" class="field" required>
+                  <option value="">Pilih KRS tervalidasi</option>
+                  <option v-for="item in gradeEligibleSubmissions" :key="item.id" :value="item.id">{{ item.student?.fullName }} - {{ item.course?.name }} - {{ item.classGroup?.name }}</option>
+                </select>
+              </field>
+              <div v-if="selectedGradeSubmission" class="rounded-lg border border-slate-200 bg-slate-50 p-4 grid sm:grid-cols-3 gap-3 text-sm">
+                <div>
+                  <p class="text-slate-500">Mahasiswa</p>
+                  <p class="font-black">{{ selectedGradeSubmission.student?.fullName || '-' }}</p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Mata Kuliah</p>
+                  <p class="font-black">{{ selectedGradeSubmission.course?.name || '-' }}</p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Kelas</p>
+                  <p class="font-black">{{ selectedGradeSubmission.classGroup?.name || '-' }}</p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-4 gap-4">
+                <field label="Kehadiran"><input v-model="form.attendanceScore" class="field" type="number" min="0" max="100" /></field>
+                <field label="Tugas"><input v-model="form.assignmentScore" class="field" type="number" min="0" max="100" /></field>
+                <field label="UTS"><input v-model="form.midtermScore" class="field" type="number" min="0" max="100" /></field>
+                <field label="UAS"><input v-model="form.finalScore" class="field" type="number" min="0" max="100" /></field>
+              </div>
+              <div class="rounded-lg border border-kampus-100 bg-kampus-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <p class="text-sm font-black text-kampus-700">Preview hasil</p>
+                  <p class="text-sm text-slate-600">Total dihitung otomatis dari bobot komponen nilai.</p>
+                </div>
+                <div class="text-left sm:text-right">
+                  <p class="text-2xl font-black">{{ gradePreviewTotal }}</p>
+                  <span class="badge" :class="gradeBadgeClass(gradePreviewLetter)">Nilai {{ gradePreviewLetter }}</span>
+                </div>
+              </div>
+              <field label="Catatan"><textarea v-model="form.notes" class="field" rows="3"></textarea></field>
+            </template>
+
+            <template v-else-if="modalType === 'announcement'">
+              <field label="Judul"><input v-model="form.title" class="field" required /></field>
+              <field label="Target">
+                <select v-model="form.audience" class="field">
+                  <option value="semua">Semua</option>
+                  <option value="admin">Admin</option>
+                  <option value="dosen">Dosen</option>
+                  <option value="mahasiswa">Mahasiswa</option>
+                </select>
+              </field>
+              <field label="Isi Pengumuman"><textarea v-model="form.content" class="field" rows="4" required></textarea></field>
+              <field label="Upload File Lampiran">
+                <input class="field" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" @change="onAnnouncementFileChange" />
+                <p class="mt-2 text-xs text-slate-500">Opsional. Bisa PDF, dokumen, atau gambar.</p>
+                <a v-if="form.attachmentUrl" :href="form.attachmentUrl" target="_blank" class="mt-2 inline-flex text-sm font-bold text-kampus-700">
+                  {{ form.attachmentName || 'Buka file saat ini' }}
+                </a>
+              </field>
+            </template>
+
+            <template v-else-if="modalType === 'forgotPassword'">
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm font-black text-slate-800">{{ forgotPasswordStep === 'request' ? 'Kirim kode reset ke email' : 'Masukkan kode reset dan password baru' }}</p>
+                <p class="mt-2 text-sm text-slate-600">
+                  {{ forgotPasswordStep === 'request' ? 'Kami akan mengirim kode 6 digit ke email yang terdaftar.' : 'Gunakan kode yang dikirim ke email untuk mengganti password akun.' }}
+                </p>
+              </div>
+              <field label="Email"><input v-model="forgotPasswordForm.email" class="field" type="email" required placeholder="nama@kampus.ac.id" /></field>
+              <template v-if="forgotPasswordStep === 'verify'">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <field label="Kode Reset"><input v-model="forgotPasswordForm.code" class="field" inputmode="numeric" maxlength="6" required placeholder="6 digit" /></field>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <field label="Password Baru"><input v-model="forgotPasswordForm.password" class="field" type="password" required placeholder="Minimal 6 karakter" /></field>
+                  <field label="Konfirmasi Password"><input v-model="forgotPasswordForm.confirmPassword" class="field" type="password" required placeholder="Ulangi password baru" /></field>
+                </div>
+              </template>
+            </template>
+
+            <div class="flex flex-col sm:flex-row justify-end gap-2 pt-3 border-t border-slate-200">
+              <button type="button" class="btn btn-ghost" @click="closeModal">Batal</button>
+              <button class="btn btn-primary" :disabled="modalLoading">{{ modalLoading ? 'Memproses...' : modalSubmitLabel }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    const app = createApp({
+      components: {
+        'empty-state': {
+          props: ['title', 'text'],
+          template: `
+            <div class="mini-card p-6 text-center col-span-full">
+              <p class="font-black text-slate-900">{{ title }}</p>
+              <p class="mt-1 text-sm text-slate-500">{{ text }}</p>
+            </div>
+          `
+        },
+        'list-header': {
+          props: ['title', 'text'],
+          template: `
+            <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-black">{{ title }}</h2>
+                <p class="text-sm text-slate-500">{{ text }}</p>
+              </div>
+              <div><slot></slot></div>
+            </div>
+          `
+        },
+        field: {
+          props: ['label'],
+          template: `
+            <label class="block">
+              <span class="block text-sm font-bold text-slate-700 mb-1">{{ label }}</span>
+              <slot></slot>
+            </label>
+          `
+        }
+      },
+      data() {
+        return {
+          token: localStorage.getItem('jals_token') || '',
+          user: null,
+          authMode: 'login',
+          authLoading: false,
+          modalLoading: false,
+          importLoading: false,
+          sidebarOpen: false,
+          activeView: 'dashboard',
+          summary: {},
+          users: [],
+          programStudies: [],
+          courses: [],
+          classes: [],
+          submissions: [],
+          grades: [],
+          announcements: [],
+          selectedCourse: null,
+          courseActivities: [],
+          courseActivityLoading: false,
+          report: { student: null, transcript: [], totalSks: 0, ipk: 0, validatedCount: 0, pendingCount: 0, rejectedCount: 0 },
+          reportStudentId: '',
+          gradeFilters: { search: '', courseId: '', classId: '', status: 'all' },
+          authForm: {
+            identifier: '',
+            password: '',
+            confirmPassword: '',
+            fullName: '',
+            email: '',
+            role: 'mahasiswa',
+            phone: '',
+            nim: '',
+            nidn: '',
+            programStudyId: '',
+            programStudi: '',
+            termsAccepted: false
+          },
+          forgotPasswordForm: {
+            email: '',
+            code: '',
+            password: '',
+            confirmPassword: ''
+          },
+          forgotPasswordStep: 'request',
+          form: {},
+          modalType: null,
+          editId: null,
+          selectedFile: null,
+          announcementFile: null,
+          activityFile: null,
+          responseFile: null,
+          attendancePhotoFile: null,
+          locationLoading: false,
+          responsePageSize: 10,
+          responsePageByActivity: {}
+        };
+      },
+      computed: {
+        isAdmin() { return this.user?.role === 'admin'; },
+        isDosen() { return this.user?.role === 'dosen'; },
+        isMahasiswa() { return this.user?.role === 'mahasiswa'; },
+        initials() {
+          return (this.user?.fullName || 'J4')
+            .split(' ')
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((part) => part[0])
+            .join('')
+            .toUpperCase();
+        },
+        roleLabel() {
+          return { admin: 'Administrator', dosen: 'Dosen', mahasiswa: 'Mahasiswa' }[this.user?.role] || '-';
+        },
+        menuItems() {
+          const common = [
+            { key: 'dashboard', label: 'Dashboard', icon: '□' },
+            { key: 'mata_kuliah', label: this.isMahasiswa ? 'Mata Kuliah Saya' : 'Mata Kuliah', icon: '▤' },
+            { key: 'krs', label: 'KRS PDF', icon: '▣' },
+            { key: 'rapor', label: 'Rapor & PDF', icon: '▥' },
+            { key: 'pengumuman', label: 'Pengumuman', icon: '!' }
+          ];
+          if (this.isAdmin) {
+            return [
+              { key: 'dashboard', label: 'Dashboard', icon: '□' },
+              { key: 'kelas', label: 'Kelola Kelas', icon: '⌂' },
+              { key: 'prodi', label: 'Kelola Prodi', icon: 'PS' },
+              { key: 'mahasiswa', label: 'Pengguna', icon: '◎' },
+              { key: 'mata_kuliah', label: 'Mata Kuliah', icon: '▤' },
+              { key: 'krs', label: 'Validasi KRS', icon: '▣' },
+              { key: 'nilai', label: 'Input Nilai', icon: '✓' },
+              { key: 'perkembangan', label: 'Perkembangan', icon: '↗' },
+              { key: 'rapor', label: 'Rapor & PDF', icon: '▥' },
+              { key: 'pengumuman', label: 'Pengumuman', icon: '!' }
+            ];
+          }
+          if (this.isDosen) {
+            return [
+              { key: 'dashboard', label: 'Dashboard', icon: '□' },
+              { key: 'mata_kuliah', label: 'Mata Kuliah Saya', icon: '▤' },
+              { key: 'krs', label: 'Validasi KRS', icon: '▣' },
+              { key: 'nilai', label: 'Input Nilai', icon: '✓' },
+              { key: 'perkembangan', label: 'Perkembangan', icon: '↗' },
+              { key: 'rapor', label: 'Rapor & PDF', icon: '▥' },
+              { key: 'pengumuman', label: 'Pengumuman', icon: '!' }
+            ];
+          }
+          return common;
+        },
+        pageTitle() {
+          return {
+            dashboard: 'Dashboard Akademik',
+            kelas: 'Kelola Kelas',
+            prodi: 'Kelola Prodi',
+            mahasiswa: 'Kelola Pengguna',
+            mata_kuliah: this.isMahasiswa ? 'Mata Kuliah Saya' : 'Kelola Mata Kuliah',
+            course_detail: this.selectedCourse?.name || 'Detail Mata Kuliah',
+            krs: this.isMahasiswa ? 'Pengajuan KRS PDF' : 'Validasi KRS PDF',
+            nilai: 'Input Nilai',
+            perkembangan: 'Perkembangan Kuliah',
+            rapor: 'Rapor & PDF',
+            pengumuman: 'Pengumuman Akademik'
+          }[this.activeView] || 'Dashboard Akademik';
+        },
+        subtitle() {
+          return {
+            dashboard: 'Ringkasan',
+            kelas: 'Kelas',
+            prodi: 'Program studi',
+            mahasiswa: 'Pengguna',
+            mata_kuliah: 'Mata kuliah',
+            course_detail: 'Detail mata kuliah',
+            krs: 'KRS PDF',
+            nilai: 'Nilai',
+            perkembangan: 'Monitoring',
+            rapor: 'Laporan',
+            pengumuman: 'Informasi'
+          }[this.activeView] || 'Ringkasan';
+        },
+        activeAcademicYear() {
+          return this.classes[0]?.academicYear || '2025/2026';
+        },
+        students() {
+          return this.users.filter((item) => item.role === 'mahasiswa');
+        },
+        dosenList() {
+          return this.users.filter((item) => item.role === 'dosen');
+        },
+        activeProgramStudies() {
+          return this.programStudies.filter((item) => item.isActive);
+        },
+        visibleCourses() {
+          if (this.isDosen) return this.courses.filter((item) => item.lecturerId === this.user.id);
+          return this.courses;
+        },
+        courseCards() {
+          if (!this.isMahasiswa) return this.visibleCourses;
+          const ids = new Set(
+            this.mySubmissions
+              .filter((item) => item.status !== 'rejected')
+              .map((item) => Number(item.courseId))
+          );
+          return this.courses.filter((item) => ids.has(Number(item.id)));
+        },
+        canManageSelectedCourse() {
+          if (!this.selectedCourse) return false;
+          return this.isAdmin || (this.isDosen && this.selectedCourse.lecturerId === this.user?.id);
+        },
+        activityTypeOptions() {
+          return [
+            { value: 'materi', label: 'Materi' },
+            { value: 'video', label: 'Video YouTube' },
+            { value: 'absensi', label: 'Absensi' },
+            { value: 'tugas', label: 'Tugas Harian' },
+            { value: 'uts', label: 'UTS' },
+            { value: 'uas', label: 'UAS' }
+          ];
+        },
+        selectedActivity() {
+          return this.courseActivities.find((item) => Number(item.id) === Number(this.form.activityId)) || null;
+        },
+        activitySummary() {
+          const byType = this.courseActivities.reduce((acc, item) => {
+            acc[item.type] = (acc[item.type] || 0) + 1;
+            return acc;
+          }, {});
+          return {
+            materi: byType.materi || 0,
+            video: byType.video || 0,
+            absensi: byType.absensi || 0,
+            evaluasi: (byType.tugas || 0) + (byType.uts || 0) + (byType.uas || 0)
+          };
+        },
+        pagedResponsesByActivity() {
+          return this.courseActivities.reduce((acc, item) => {
+            const visibleCount = this.responsePageByActivity[item.id] || this.responsePageSize;
+            acc[item.id] = item.responses.slice(0, visibleCount);
+            return acc;
+          }, {});
+        },
+        mySubmissions() {
+          return this.submissions.filter((item) => item.studentId === this.user?.id);
+        },
+        krsForGrades() {
+          if (this.isAdmin) return this.submissions;
+          if (this.isDosen) return this.submissions.filter((item) => item.course?.lecturerId === this.user.id);
+          return [];
+        },
+        gradeEligibleSubmissions() {
+          return this.krsForGrades.filter((item) => item.status === 'validated' || item.grade);
+        },
+        gradeRows() {
+          return this.gradeEligibleSubmissions.map((submission) => {
+            const grade = submission.grade || this.grades.find((item) => item.krsSubmissionId === submission.id) || null;
+            return {
+              submission,
+              grade,
+              student: submission.student,
+              course: submission.course,
+              classGroup: submission.classGroup
+            };
+          });
+        },
+        filteredGradeRows() {
+          const search = String(this.gradeFilters.search || '').toLowerCase().trim();
+          return this.gradeRows.filter((row) => {
+            const studentText = `${row.student?.fullName || ''} ${row.student?.nim || ''}`.toLowerCase();
+            const matchSearch = !search || studentText.includes(search);
+            const matchCourse = !this.gradeFilters.courseId || Number(row.course?.id) === Number(this.gradeFilters.courseId);
+            const matchClass = !this.gradeFilters.classId || Number(row.classGroup?.id) === Number(this.gradeFilters.classId);
+            const matchStatus =
+              this.gradeFilters.status === 'all' ||
+              (this.gradeFilters.status === 'graded' && row.grade) ||
+              (this.gradeFilters.status === 'ungraded' && !row.grade);
+            return matchSearch && matchCourse && matchClass && matchStatus;
+          });
+        },
+        gradeSummary() {
+          const total = this.gradeRows.length;
+          const gradedRows = this.gradeRows.filter((row) => row.grade);
+          const average = gradedRows.length
+            ? (gradedRows.reduce((sum, row) => sum + Number(row.grade.totalScore || 0), 0) / gradedRows.length).toFixed(2)
+            : '0.00';
+          return {
+            total,
+            graded: gradedRows.length,
+            ungraded: total - gradedRows.length,
+            average
+          };
+        },
+        selectedGradeSubmission() {
+          return this.gradeEligibleSubmissions.find((item) => Number(item.id) === Number(this.form.krsSubmissionId)) || null;
+        },
+        gradePreviewTotal() {
+          const score = Number(
+            (
+              Number(this.form.attendanceScore || 0) * 0.15 +
+              Number(this.form.assignmentScore || 0) * 0.25 +
+              Number(this.form.midtermScore || 0) * 0.3 +
+              Number(this.form.finalScore || 0) * 0.3
+            ).toFixed(2)
+          );
+          return Number.isFinite(score) ? score : 0;
+        },
+        gradePreviewLetter() {
+          return this.gradeLetterFromScore(this.gradePreviewTotal);
+        },
+        reportStudentOptions() {
+          if (this.isMahasiswa) return [this.user];
+          if (this.isDosen) {
+            const map = new Map();
+            this.submissions.forEach((item) => {
+              if (item.student) map.set(item.student.id, item.student);
+            });
+            return Array.from(map.values());
+          }
+          return this.students.length ? this.students : [this.user].filter(Boolean);
+        },
+        averageGrade() {
+          if (!this.grades.length) return '0.00';
+          return (this.grades.reduce((sum, item) => sum + Number(item.totalScore || 0), 0) / this.grades.length).toFixed(2);
+        },
+        statCards() {
+          if (this.isAdmin) {
+            return [
+              { label: 'Mahasiswa', value: this.summary.totalMahasiswa || 0, caption: 'Akun mahasiswa aktif', icon: 'M', className: 'bg-kampus-50 text-kampus-700' },
+              { label: 'Prodi', value: this.programStudies.length, caption: 'Program studi tersedia', icon: 'P', className: 'bg-blue-50 text-blue-700' },
+              { label: 'KRS Pending', value: this.summary.pendingKrs || 0, caption: 'Menunggu validasi', icon: 'K', className: 'bg-amber-50 text-amber-700' },
+              { label: 'Nilai', value: this.summary.totalGrades || this.grades.length || 0, caption: 'Nilai terinput', icon: 'N', className: 'bg-rose-50 text-rose-700' }
+            ];
+          }
+          if (this.isDosen) {
+            return [
+              { label: 'Mata Kuliah', value: this.visibleCourses.length, caption: 'Yang diampu', icon: 'MK', className: 'bg-kampus-50 text-kampus-700' },
+              { label: 'KRS Pending', value: this.summary.pendingKrs || 0, caption: 'Menunggu validasi', icon: 'K', className: 'bg-amber-50 text-amber-700' },
+              { label: 'Nilai', value: this.grades.length, caption: 'Sudah diinput', icon: 'N', className: 'bg-blue-50 text-blue-700' },
+              { label: 'Rata-rata', value: this.averageGrade, caption: 'Nilai kelas', icon: 'R', className: 'bg-rose-50 text-rose-700' }
+            ];
+          }
+          return [
+            { label: 'KRS Saya', value: this.summary.mySubmissionCount || this.mySubmissions.length || 0, caption: 'Pengajuan saya', icon: 'K', className: 'bg-kampus-50 text-kampus-700' },
+            { label: 'KRS Pending', value: this.summary.submissionsAwaitingValidation || 0, caption: 'Menunggu validasi', icon: 'P', className: 'bg-amber-50 text-amber-700' },
+            { label: 'IPK', value: this.summary.ipk || 0, caption: 'Indeks prestasi', icon: 'I', className: 'bg-blue-50 text-blue-700' },
+            { label: 'Pengumuman', value: this.announcements.length, caption: 'Info kampus', icon: '!', className: 'bg-rose-50 text-rose-700' }
+          ];
+        },
+        progressBars() {
+          return [
+            { label: 'Kelas aktif', value: this.classes.length, percent: Math.min(100, this.classes.length * 25) },
+            { label: 'Mata kuliah', value: this.courses.length, percent: Math.min(100, this.courses.length * 20) },
+            { label: 'KRS tervalidasi', value: this.summary.validatedKrs || 0, percent: Math.min(100, (this.summary.validatedKrs || 0) * 20) },
+            { label: 'Nilai terinput', value: this.grades.length, percent: Math.min(100, this.grades.length * 20) }
+          ];
+        },
+        studyProgressChart() {
+          const gradesBySubmission = new Map(
+            this.grades.map((item) => [Number(item.krsSubmissionId), item])
+          );
+          const groups = new Map();
+
+          this.submissions.forEach((submission) => {
+            const academicYear = submission.academicYear || this.activeAcademicYear;
+            const semester = Number(submission.semester || 0) || 0;
+            const key = `${academicYear}-${semester}`;
+            const grade = submission.grade || gradesBySubmission.get(Number(submission.id));
+
+            if (!groups.has(key)) {
+              groups.set(key, {
+                key,
+                academicYear,
+                semester,
+                submitted: 0,
+                validated: 0,
+                graded: 0,
+                scoreTotal: 0
+              });
+            }
+
+            const group = groups.get(key);
+            group.submitted += 1;
+            if (submission.status === 'validated') group.validated += 1;
+            if (grade) {
+              group.graded += 1;
+              group.scoreTotal += Number(grade.totalScore || 0);
+            }
+          });
+
+          const items = Array.from(groups.values()).sort((a, b) => {
+            const aYear = Number(String(a.academicYear).slice(0, 4)) || 0;
+            const bYear = Number(String(b.academicYear).slice(0, 4)) || 0;
+            if (aYear !== bYear) return aYear - bYear;
+            return a.semester - b.semester;
+          });
+          const visibleItems = items.slice(-6);
+          const maxCount = Math.max(
+            1,
+            ...visibleItems.map((item) => Math.max(item.submitted, item.validated, item.graded))
+          );
+
+          return visibleItems.map((item) => {
+            const average = item.graded ? item.scoreTotal / item.graded : 0;
+            return {
+              ...item,
+              label: item.semester ? `Semester ${item.semester}` : 'Semester -',
+              period: item.academicYear,
+              averageText: average ? average.toFixed(2) : '0.00',
+              completion: item.submitted ? Math.round((item.graded / item.submitted) * 100) : 0,
+              validatedHeight: item.validated ? Math.max(10, Math.round((item.validated / maxCount) * 100)) : 0,
+              gradedHeight: item.graded ? Math.max(10, Math.round((item.graded / maxCount) * 100)) : 0
+            };
+          });
+        },
+        latestStudyProgress() {
+          return this.studyProgressChart[this.studyProgressChart.length - 1] || {
+            label: '-',
+            period: '-',
+            averageText: '0.00',
+            completion: 0,
+            graded: 0,
+            submitted: 0
+          };
+        },
+        dashboardNote() {
+          if (this.isAdmin) return 'Pantau data mahasiswa, mata kuliah, dan KRS yang masih menunggu validasi.';
+          if (this.isDosen) return 'Validasi KRS dan input nilai mahasiswa pada mata kuliah yang Anda ampu.';
+          return 'Ajukan KRS PDF, lihat status validasi, dan cek rapor akademik Anda.';
+        },
+        primaryAction() {
+          if (this.activeView === 'krs' && this.canCreate('krs')) return { label: 'Ajukan KRS', handler: () => this.openModal('krs') };
+          if (this.activeView === 'nilai' && this.canCreate('grade')) return { label: 'Input Nilai', handler: () => this.openModal('grade') };
+          if (this.activeView === 'kelas' && this.isAdmin) return { label: 'Tambah Kelas', handler: () => this.openModal('class') };
+          if (this.activeView === 'prodi' && this.isAdmin) return { label: 'Tambah Prodi', handler: () => this.openModal('programStudy') };
+          if (this.activeView === 'mahasiswa' && this.isAdmin) return { label: 'Tambah Pengguna', handler: () => this.openModal('user') };
+          if (this.activeView === 'mata_kuliah' && this.isAdmin) return { label: 'Tambah MK', handler: () => this.openModal('course') };
+          if (this.activeView === 'course_detail' && this.canManageSelectedCourse) return { label: 'Tambah Aktivitas', handler: () => this.openModal('activity') };
+          if (this.activeView === 'rapor') return { label: 'Cetak PDF', handler: () => this.printReport() };
+          return { label: 'Dashboard', handler: () => this.setView('dashboard') };
+        },
+        generatedUsernamePreview() {
+          return this.usernamePreviewFromName(this.form.fullName || 'Nama Lengkap');
+        },
+        generatedPasswordPreview() {
+          return this.passwordPreviewFromName(this.form.fullName || 'Nama Lengkap');
+        },
+        modalTitle() {
+          return {
+            class: this.editId ? 'Ubah Kelas' : 'Tambah Kelas',
+            programStudy: this.editId ? 'Ubah Prodi' : 'Tambah Prodi',
+            user: this.editId ? 'Ubah Akun' : 'Tambah Akun',
+            course: this.editId ? 'Ubah Mata Kuliah' : 'Tambah Mata Kuliah',
+            activity: this.editId ? 'Ubah Aktivitas' : 'Tambah Aktivitas',
+            activityResponse: 'Respons Mahasiswa',
+            activityReview: 'Review Respons',
+            forgotPassword: this.forgotPasswordStep === 'request' ? 'Lupa Password' : 'Reset Password',
+            krs: 'Pengajuan KRS',
+            grade: this.editId ? 'Ubah Nilai' : 'Input Nilai',
+            announcement: this.editId ? 'Ubah Pengumuman' : 'Tambah Pengumuman'
+          }[this.modalType] || 'Form';
+        },
+        modalSubtitle() {
+          return {
+            class: 'Data kelas',
+            programStudy: 'Data program studi',
+            user: 'Data akun',
+            course: 'Data mata kuliah',
+            activity: 'Konten perkuliahan',
+            activityResponse: this.selectedActivity ? this.activityTypeLabel(this.selectedActivity.type) : 'Respons',
+            activityReview: 'Umpan balik dosen',
+            forgotPassword: 'Pemulihan akun',
+            krs: 'File PDF KRS',
+            grade: 'Penilaian',
+            announcement: 'Informasi kampus'
+          }[this.modalType] || 'Form';
+        },
+        modalSubmitLabel() {
+          if (this.modalType === 'forgotPassword') {
+            return this.forgotPasswordStep === 'request' ? 'Kirim Kode' : 'Perbarui Password';
+          }
+          return this.editId ? 'Perbarui' : 'Simpan';
+        }
+      },
+        mounted() {
+        if (this.token) {
+          this.initialize();
+        } else {
+          this.loadPublicProgramStudies();
+        }
+      },
+      methods: {
+        userProgramStudyName(user) {
+          return user?.programStudy?.name || user?.programStudi || '-';
+        },
+        cleanCredentialText(value) {
+          return String(value || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .trim();
+        },
+        usernamePreviewFromName(fullName) {
+          const parts = this.cleanCredentialText(fullName).split(/\s+/).filter(Boolean);
+          return parts.slice(0, 3).join('.') || 'pengguna';
+        },
+        passwordPreviewFromName(fullName) {
+          const firstName = this.cleanCredentialText(fullName).split(/\s+/).filter(Boolean)[0] || 'jals';
+          return `${firstName}123`;
+        },
+        formatDate(value) {
+          if (!value) return '-';
+          return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value));
+        },
+        formatDateTime(value) {
+          if (!value) return '-';
+          return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
+        },
+        activityTypeLabel(value) {
+          return {
+            materi: 'Materi',
+            video: 'Video YouTube',
+            absensi: 'Absensi',
+            tugas: 'Tugas Harian',
+            uts: 'UTS',
+            uas: 'UAS'
+          }[value] || value || '-';
+        },
+        activityTypeClass(value) {
+          return {
+            materi: 'bg-kampus-50 text-kampus-700',
+            video: 'bg-blue-50 text-blue-700',
+            absensi: 'bg-amber-50 text-amber-700',
+            tugas: 'bg-slate-100 text-slate-700',
+            uts: 'bg-rose-50 text-rose-700',
+            uas: 'bg-purple-50 text-purple-700'
+          }[value] || 'bg-slate-100 text-slate-600';
+        },
+        youtubeEmbedUrl(url) {
+          const value = String(url || '').trim();
+          if (!value) return '';
+          const match =
+            value.match(/[?&]v=([^&]+)/) ||
+            value.match(/youtu\.be\/([^?&]+)/) ||
+            value.match(/youtube\.com\/embed\/([^?&]+)/);
+          return match?.[1] ? `https://www.youtube.com/embed/${match[1]}` : '';
+        },
+        canRespondToActivity(activity) {
+          return ['absensi', 'tugas', 'uts', 'uas'].includes(activity.type);
+        },
+        studentActivityStatus(activity) {
+          if (!this.canRespondToActivity(activity)) return 'Tidak perlu respons.';
+          if (!activity.myResponse) return activity.type === 'absensi' ? 'Belum mengisi absensi.' : 'Belum mengirim respons.';
+          const status = {
+            present: 'Hadir',
+            late: 'Terlambat',
+            submitted: 'Terkirim',
+            reviewed: 'Sudah direview'
+          }[activity.myResponse.status] || activity.myResponse.status;
+          return `${status} pada ${this.formatDateTime(activity.myResponse.updatedAt)}`;
+        },
+        activityResponseLocationText() {
+          if (!this.form.locationLabel) return 'Lokasi belum diambil.';
+          const coordinates = (this.form.latitude !== '' && this.form.longitude !== '')
+            ? ` (${this.form.latitude}, ${this.form.longitude})`
+            : '';
+          return `${this.form.locationLabel}${coordinates}`;
+        },
+        audienceLabel(value) {
+          return { semua: 'Semua', admin: 'Admin', dosen: 'Dosen', mahasiswa: 'Mahasiswa' }[value] || value;
+        },
+        roleName(value) {
+          return { admin: 'Admin', dosen: 'Dosen', mahasiswa: 'Mahasiswa' }[value] || value || '-';
+        },
+        submissionLabel(value) {
+          return { pending: 'Menunggu', validated: 'Disetujui', rejected: 'Ditolak' }[value] || value;
+        },
+        statusClass(value) {
+          return {
+            pending: 'bg-amber-50 text-amber-700',
+            validated: 'bg-kampus-50 text-kampus-700',
+            rejected: 'bg-rose-50 text-rose-700'
+          }[value] || 'bg-slate-100 text-slate-600';
+        },
+        gradeLetterFromScore(score) {
+          const value = Number(score || 0);
+          if (value >= 85) return 'A';
+          if (value >= 80) return 'AB';
+          if (value >= 70) return 'B';
+          if (value >= 65) return 'BC';
+          if (value >= 60) return 'C';
+          if (value >= 50) return 'D';
+          return 'E';
+        },
+        gradeBadgeClass(letter) {
+          const value = String(letter || '').toUpperCase();
+          if (['A', 'AB'].includes(value)) return 'bg-kampus-50 text-kampus-700';
+          if (['B', 'BC'].includes(value)) return 'bg-blue-50 text-blue-700';
+          if (value === 'C') return 'bg-amber-50 text-amber-700';
+          return 'bg-rose-50 text-rose-700';
+        },
+        authHeaders() {
+          const headers = { 'Content-Type': 'application/json' };
+          if (this.token) headers.Authorization = `Bearer ${this.token}`;
+          return headers;
+        },
+        async api(url, options = {}) {
+          const response = await fetch(url, {
+            ...options,
+            headers: { ...this.authHeaders(), ...(options.headers || {}) }
+          });
+          let data = {};
+          try { data = await response.json(); } catch (error) {}
+          if (!response.ok) throw new Error(data.message || 'Permintaan gagal diproses.');
+          return data;
+        },
+        quickLogin(username, password) {
+          this.authMode = 'login';
+          this.authForm.identifier = username;
+          this.authForm.password = password;
+          this.submitAuth();
+        },
+        async initialize() {
+          try {
+            const me = await this.api('/api/auth/me');
+            this.user = me.user;
+            await this.refreshAll();
+          } catch (error) {
+            this.logout(true);
+          }
+        },
+        async refreshAll() {
+          try {
+            const data = await this.api('/api/dashboard');
+            this.summary = data.summary || {};
+            this.users = data.users || [];
+            this.programStudies = data.programStudies || [];
+            this.courses = data.courses || [];
+            this.classes = data.classes || [];
+            this.submissions = data.submissions || [];
+            this.grades = data.grades || [];
+            this.announcements = data.announcements || [];
+            if (!this.reportStudentId) {
+              this.reportStudentId = this.reportStudentOptions[0]?.id || (this.isMahasiswa ? this.user.id : '');
+            }
+            if (this.activeView === 'rapor' && this.reportStudentId) await this.loadReport();
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal memuat data', text: error.message });
+          }
+        },
+        async loadPublicProgramStudies() {
+          try {
+            this.programStudies = await this.api('/api/program-studies');
+          } catch (error) {
+            this.programStudies = [];
+          }
+        },
+        async submitAuth() {
+          this.authLoading = true;
+          try {
+            const endpoint = this.authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+            const selectedProgramStudy = this.activeProgramStudies.find((item) => {
+              const keyword = String(this.authForm.programStudi || '').trim().toLowerCase();
+              return keyword && (item.name.toLowerCase() === keyword || item.code.toLowerCase() === keyword);
+            });
+            const payload = this.authMode === 'login'
+              ? { username: this.authForm.identifier, email: this.authForm.identifier, password: this.authForm.password }
+              : {
+                  password: this.authForm.password,
+                  confirmPassword: this.authForm.confirmPassword,
+                  fullName: this.authForm.fullName,
+                  email: this.authForm.email,
+                  role: this.authForm.role,
+                  phone: this.authForm.phone,
+                  nim: this.authForm.nim,
+                  nidn: this.authForm.nidn,
+                  programStudyId: selectedProgramStudy?.id || '',
+                  programStudi: this.authForm.programStudi,
+                  termsAccepted: this.authForm.termsAccepted
+                };
+            const result = await this.api(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+            localStorage.setItem('jals_token', result.token);
+            this.token = result.token;
+            this.user = result.user;
+            this.activeView = 'dashboard';
+            await this.refreshAll();
+            await Swal.fire({
+              icon: 'success',
+              title: 'Berhasil',
+              html: this.authMode === 'register' && result.credentials?.username
+                ? `<p>${result.message}</p><p class="mt-2 text-sm text-slate-500">Username sistem Anda: <strong>${result.credentials.username}</strong></p>`
+                : result.message
+            });
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+          } finally {
+            this.authLoading = false;
+          }
+        },
+        logout(silent = false) {
+          localStorage.removeItem('jals_token');
+          this.token = '';
+          this.user = null;
+          this.activeView = 'dashboard';
+          this.report = { student: null, transcript: [], totalSks: 0, ipk: 0, validatedCount: 0, pendingCount: 0, rejectedCount: 0 };
+          if (!silent) Swal.fire({ icon: 'success', title: 'Keluar berhasil', text: 'Sesi Anda sudah ditutup.' });
+        },
+        setView(view) {
+          this.activeView = view;
+          this.sidebarOpen = false;
+          if (view === 'rapor') this.loadReport();
+        },
+        async openCourseDetail(course) {
+          this.selectedCourse = course;
+          this.activeView = 'course_detail';
+          this.sidebarOpen = false;
+          await this.loadCourseActivities();
+        },
+        async loadCourseActivities() {
+          if (!this.selectedCourse?.id) return;
+          this.courseActivityLoading = true;
+          try {
+            this.courseActivities = await this.api(`/api/courses/${this.selectedCourse.id}/activities`);
+            this.responsePageByActivity = {};
+          } catch (error) {
+            this.courseActivities = [];
+            await Swal.fire({ icon: 'error', title: 'Gagal memuat detail mata kuliah', text: error.message });
+            this.activeView = 'mata_kuliah';
+          } finally {
+            this.courseActivityLoading = false;
+          }
+        },
+        canCreate(type) {
+          if (type === 'announcement') return this.isAdmin || this.isDosen;
+          if (type === 'grade') return this.isAdmin || this.isDosen;
+          if (type === 'krs') return this.isMahasiswa;
+          return this.isAdmin;
+        },
+        canDelete(type) {
+          if (type === 'krs') return this.isAdmin || this.isDosen || this.isMahasiswa;
+          return this.isAdmin;
+        },
+        canValidateKrs() {
+          return this.isAdmin || this.isDosen;
+        },
+        openModal(type, item = null) {
+          this.modalType = type;
+          this.editId = item?.id || null;
+          this.selectedFile = null;
+          this.activityFile = null;
+          this.responseFile = null;
+          this.attendancePhotoFile = null;
+          this.form = {};
+          if (type === 'class') this.form = item ? { ...item, advisorId: item.advisorId || '' } : { name: '', academicYear: this.activeAcademicYear, semester: 'Ganjil', description: '', advisorId: '' };
+          if (type === 'programStudy') this.form = item ? { ...item } : { code: '', name: '', faculty: '', isActive: true };
+          if (type === 'user') this.form = item ? { ...item, password: '', nim: item.nim || '', nidn: item.nidn || '', programStudyId: item.programStudyId || '' } : { username: '', password: '', fullName: '', role: 'mahasiswa', email: '', nim: '', nidn: '', programStudyId: '' };
+          if (type === 'course') this.form = item ? { ...item, lecturerId: item.lecturerId || '' } : { code: '', name: '', credits: 3, semester: 1, description: '', lecturerId: '' };
+          if (type === 'activity') this.form = item ? {
+            type: item.type,
+            title: item.title,
+            description: item.description || '',
+            resourceUrl: item.resourceUrl || '',
+            youtubeUrl: item.youtubeUrl || '',
+            dueAt: item.dueAt ? new Date(item.dueAt).toISOString().slice(0, 16) : '',
+            isPublished: item.isPublished
+          } : { type: 'materi', title: '', description: '', resourceUrl: '', youtubeUrl: '', dueAt: '', isPublished: true };
+          if (type === 'activityResponse') this.form = {
+            activityId: item.id,
+            responseText: item.myResponse?.responseText || '',
+            fileUrl: item.myResponse?.fileUrl || '',
+            photoUrl: item.myResponse?.photoUrl || '',
+            locationLabel: item.myResponse?.locationLabel || '',
+            latitude: item.myResponse?.latitude ?? '',
+            longitude: item.myResponse?.longitude ?? '',
+            status: item.myResponse?.status === 'late' ? 'late' : 'present'
+          };
+          if (type === 'activityReview') this.form = {
+            responseId: item.id,
+            studentName: item.student?.fullName || '',
+            responseText: item.responseText || '',
+            fileUrl: item.fileUrl || '',
+            photoUrl: item.photoUrl || '',
+            locationLabel: item.locationLabel || '',
+            latitude: item.latitude ?? '',
+            longitude: item.longitude ?? '',
+            score: item.score ?? '',
+            feedback: item.feedback || ''
+          };
+          if (type === 'krs') this.form = { studentId: this.user.id, classId: this.classes[0]?.id || '', courseId: this.visibleCourses[0]?.id || '', semester: 1, academicYear: this.activeAcademicYear, note: '' };
+          if (type === 'grade') this.form = item ? {
+            krsSubmissionId: item.krsSubmissionId,
+            attendanceScore: item.attendanceScore,
+            assignmentScore: item.assignmentScore,
+            midtermScore: item.midtermScore,
+            finalScore: item.finalScore,
+            notes: item.notes || ''
+          } : {
+            krsSubmissionId: this.gradeEligibleSubmissions[0]?.id || '',
+            attendanceScore: 0,
+            assignmentScore: 0,
+            midtermScore: 0,
+            finalScore: 0,
+            notes: ''
+          };
+          if (type === 'announcement') this.form = item ? { ...item } : { title: '', content: '', audience: 'semua', attachmentUrl: '', attachmentName: '' };
+          if (type === 'activityResponse' && item.type === 'absensi') this.captureAttendanceLocation();
+          if (type === 'forgotPassword') {
+            this.forgotPasswordStep = 'request';
+            this.forgotPasswordForm = {
+              email: this.authForm.identifier && String(this.authForm.identifier).includes('@') ? this.authForm.identifier : '',
+              code: '',
+              password: '',
+              confirmPassword: ''
+            };
+          }
+        },
+        closeModal() {
+          this.modalType = null;
+          this.editId = null;
+          this.selectedFile = null;
+          this.announcementFile = null;
+          this.activityFile = null;
+          this.responseFile = null;
+          this.attendancePhotoFile = null;
+          this.locationLoading = false;
+          this.form = {};
+          this.forgotPasswordStep = 'request';
+          this.modalLoading = false;
+        },
+        onFileChange(event) {
+          this.selectedFile = event.target.files?.[0] || null;
+        },
+        onAnnouncementFileChange(event) {
+          this.announcementFile = event.target.files?.[0] || null;
+        },
+        onActivityFileChange(event) {
+          this.activityFile = event.target.files?.[0] || null;
+        },
+        onResponseFileChange(event) {
+          this.responseFile = event.target.files?.[0] || null;
+        },
+        onAttendancePhotoChange(event) {
+          this.attendancePhotoFile = event.target.files?.[0] || null;
+        },
+        showMoreResponses(activityId) {
+          const current = this.responsePageByActivity[activityId] || this.responsePageSize;
+          this.responsePageByActivity = {
+            ...this.responsePageByActivity,
+            [activityId]: current + this.responsePageSize
+          };
+        },
+        geolocationHelpMessage(error) {
+          const code = Number(error?.code);
+          if (code === 1) {
+            return {
+              icon: 'info',
+              title: 'Aktifkan izin lokasi',
+              text: 'Browser sedang memblokir akses lokasi. Aktifkan izin lokasi untuk situs ini, lalu tekan "Ambil Ulang".'
+            };
+          }
+          if (code === 2) {
+            return {
+              icon: 'info',
+              title: 'Lokasi belum tersedia',
+              text: 'Perangkat belum bisa menentukan lokasi Anda. Pastikan GPS atau layanan lokasi perangkat aktif, lalu coba lagi.'
+            };
+          }
+          if (code === 3) {
+            return {
+              icon: 'info',
+              title: 'Permintaan lokasi habis waktu',
+              text: 'Pengambilan lokasi terlalu lama. Pastikan koneksi dan layanan lokasi aktif, lalu tekan "Ambil Ulang".'
+            };
+          }
+          return {
+            icon: 'info',
+            title: 'Aktifkan izin lokasi',
+            text: 'Izinkan akses lokasi di browser yang digunakan agar absensi bisa disimpan.'
+          };
+        },
+        async captureAttendanceLocation() {
+          if (!navigator.geolocation) {
+            await Swal.fire({
+              icon: 'info',
+              title: 'Browser belum mendukung lokasi',
+              text: 'Gunakan browser yang mendukung geolocation agar absensi bisa mengambil lokasi otomatis.'
+            });
+            return;
+          }
+
+          this.locationLoading = true;
+          try {
+            const position = await new Promise((resolve, reject) => {
+              navigator.geolocation.getCurrentPosition(resolve, reject, {
+                enableHighAccuracy: true,
+                timeout: 12000,
+                maximumAge: 0
+              });
+            });
+
+            const latitude = Number(position.coords.latitude).toFixed(6);
+            const longitude = Number(position.coords.longitude).toFixed(6);
+            this.form.latitude = latitude;
+            this.form.longitude = longitude;
+            this.form.locationLabel = `Lokasi perangkat terdeteksi`;
+          } catch (error) {
+            this.form.latitude = '';
+            this.form.longitude = '';
+            this.form.locationLabel = '';
+            await Swal.fire(this.geolocationHelpMessage(error));
+          } finally {
+            this.locationLoading = false;
+          }
+        },
+        async compressImageFile(file, { maxWidth = 1280, quality = 0.78 } = {}) {
+          if (!file || !String(file.type || '').startsWith('image/')) return file;
+
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+            reader.readAsDataURL(file);
+          });
+
+          const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Gagal memproses gambar.'));
+            img.src = dataUrl;
+          });
+
+          const ratio = image.width > maxWidth ? maxWidth / image.width : 1;
+          const width = Math.max(1, Math.round(image.width * ratio));
+          const height = Math.max(1, Math.round(image.height * ratio));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext('2d');
+          context.drawImage(image, 0, 0, width, height);
+
+          const blob = await new Promise((resolve) => {
+            canvas.toBlob(resolve, 'image/jpeg', quality);
+          });
+
+          if (!blob || blob.size >= file.size) return file;
+          return new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' });
+        },
+        async uploadFileToService(file, { pdfOnly = false } = {}) {
+          if (!file) return '';
+          let uploadFile = file;
+          const isPdf =
+            uploadFile.type === 'application/pdf' ||
+            String(uploadFile.name || '').toLowerCase().endsWith('.pdf');
+
+          if (pdfOnly && !isPdf) {
+            throw new Error('File KRS harus berformat PDF.');
+          }
+
+          if (!pdfOnly && String(uploadFile.type || '').startsWith('image/')) {
+            uploadFile = await this.compressImageFile(uploadFile);
+          }
+
+          const formData = new FormData();
+          formData.append('file', uploadFile);
+
+          const response = await fetch('https://upload-file.applicationservice.id/api/upload-file', {
+            method: 'POST',
+            body: formData
+          });
+
+          let data = {};
+          try { data = await response.json(); } catch (error) {}
+
+          if (!response.ok || data.status !== 200 || !data.data?.url) {
+            throw new Error(data.message || 'Gagal mengunggah file.');
+          }
+
+          return data.data.url;
+        },
+        openGradeForSubmission(submission) {
+          const existingGrade = submission.grade || this.grades.find((item) => item.krsSubmissionId === submission.id);
+          if (existingGrade) {
+            this.openModal('grade', {
+              ...existingGrade,
+              krsSubmissionId: submission.id
+            });
+            return;
+          }
+
+          this.openModal('grade');
+          this.form.krsSubmissionId = submission.id;
+        },
+        ensureExcelLibrary() {
+          if (!window.XLSX) throw new Error('Library Excel belum siap. Pastikan koneksi internet aktif lalu muat ulang halaman.');
+        },
+        downloadUserTemplate() {
+          try {
+            this.ensureExcelLibrary();
+            const defaultProdi = this.activeProgramStudies[0]?.code || 'PJKR';
+            const templateRows = [
+              { nama_lengkap: 'Andi Pratama', role: 'mahasiswa', email: 'andi@kampus.ac.id', nim: 'J4LS2026002', nidn: '', kode_prodi: defaultProdi },
+              { nama_lengkap: 'Siti Aminah', role: 'dosen', email: 'siti@kampus.ac.id', nim: '', nidn: '19890101001', kode_prodi: defaultProdi }
+            ];
+            const prodiRows = this.programStudies.map((item) => ({
+              kode_prodi: item.code,
+              nama_prodi: item.name,
+              fakultas: item.faculty || '',
+              status: item.isActive ? 'Aktif' : 'Nonaktif'
+            }));
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(templateRows), 'Template Pengguna');
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(prodiRows), 'Daftar Prodi');
+            XLSX.writeFile(workbook, 'template-import-pengguna-j4ls.xlsx');
+          } catch (error) {
+            Swal.fire({ icon: 'error', title: 'Gagal membuat template', text: error.message });
+          }
+        },
+        exportGradeRecap() {
+          try {
+            this.ensureExcelLibrary();
+            const rows = this.filteredGradeRows.map((row) => ({
+              nama_mahasiswa: row.student?.fullName || '',
+              nim: row.student?.nim || '',
+              program_studi: this.userProgramStudyName(row.student),
+              mata_kuliah: row.course?.name || '',
+              kode_mk: row.course?.code || '',
+              sks: row.course?.credits || 0,
+              kelas: row.classGroup?.name || '',
+              kehadiran: row.grade?.attendanceScore ?? '',
+              tugas: row.grade?.assignmentScore ?? '',
+              uts: row.grade?.midtermScore ?? '',
+              uas: row.grade?.finalScore ?? '',
+              total: row.grade?.totalScore ?? '',
+              huruf: row.grade?.gradeLetter || '',
+              status: row.grade ? 'Sudah dinilai' : 'Belum dinilai',
+              catatan: row.grade?.notes || ''
+            }));
+            if (!rows.length) throw new Error('Tidak ada data nilai untuk diexport.');
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows), 'Rekap Nilai');
+            XLSX.writeFile(workbook, 'rekap-nilai-j4ls.xlsx');
+          } catch (error) {
+            Swal.fire({ icon: 'error', title: 'Export gagal', text: error.message });
+          }
+        },
+        normalizeExcelRow(row) {
+          const normalized = {};
+          Object.entries(row || {}).forEach(([key, value]) => {
+            const cleanKey = String(key || '').trim().toLowerCase().replace(/\s+/g, '_');
+            normalized[cleanKey] = value === null || value === undefined ? '' : String(value).trim();
+          });
+          return {
+            fullName: normalized.nama_lengkap || normalized.fullname || normalized.nama || '',
+            role: (normalized.role || 'mahasiswa').toLowerCase(),
+            email: normalized.email || '',
+            nim: normalized.nim || '',
+            nidn: normalized.nidn || '',
+            kode_prodi: normalized.kode_prodi || normalized.prodi || normalized.program_studi || ''
+          };
+        },
+        downloadImportResult(result) {
+          if (!window.XLSX || (!result?.created?.length && !result?.failed?.length)) return;
+          const successRows = result.created.map((item) => ({
+            baris: item.row,
+            nama_lengkap: item.user?.fullName || '',
+            role: item.user?.role || '',
+            prodi: this.userProgramStudyName(item.user),
+            username: item.credentials?.username || '',
+            password: item.credentials?.password || ''
+          }));
+          const failedRows = (result.failed || []).map((item) => ({
+            baris: item.row,
+            nama: item.name,
+            pesan: item.message
+          }));
+          const workbook = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(successRows), 'Akun Berhasil');
+          XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(failedRows), 'Baris Gagal');
+          XLSX.writeFile(workbook, 'hasil-import-akun-j4ls.xlsx');
+        },
+        async importUsersExcel(event) {
+          const file = event.target.files?.[0] || null;
+          event.target.value = '';
+          if (!file) return;
+
+          try {
+            this.ensureExcelLibrary();
+            const buffer = await file.arrayBuffer();
+            const workbook = XLSX.read(buffer, { type: 'array' });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+            const rows = rawRows
+              .map((row) => this.normalizeExcelRow(row))
+              .filter((row) => row.fullName);
+
+            if (!rows.length) throw new Error('Tidak ada baris dengan nama lengkap pada file Excel.');
+
+            const confirm = await Swal.fire({
+              icon: 'question',
+              title: 'Import akun dari Excel?',
+              text: `${rows.length} baris akan diproses. Username dan kata sandi dibuat otomatis dari nama lengkap.`,
+              showCancelButton: true,
+              confirmButtonText: 'Ya, import',
+              cancelButtonText: 'Batal'
+            });
+            if (!confirm.isConfirmed) return;
+
+            this.importLoading = true;
+            const result = await this.api('/api/users/import', {
+              method: 'POST',
+              body: JSON.stringify({ rows })
+            });
+            await this.refreshAll();
+            this.downloadImportResult(result);
+            await Swal.fire({
+              icon: result.failed?.length ? 'warning' : 'success',
+              title: 'Import selesai',
+              html: `<p>${result.message}</p><p class="mt-2 text-sm">File hasil import berisi username dan kata sandi sudah diunduh.</p>`
+            });
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Import gagal', text: error.message });
+          } finally {
+            this.importLoading = false;
+          }
+        },
+        async saveModal() {
+          this.modalLoading = true;
+          try {
+            if (this.modalType === 'forgotPassword') {
+              if (this.forgotPasswordStep === 'request') {
+                const response = await this.api('/api/auth/forgot-password', {
+                  method: 'POST',
+                  body: JSON.stringify({ email: this.forgotPasswordForm.email })
+                });
+                this.forgotPasswordStep = 'verify';
+                await Swal.fire({ icon: 'success', title: 'Kode dikirim', text: response.message });
+              } else {
+                const response = await this.api('/api/auth/reset-password', {
+                  method: 'POST',
+                  body: JSON.stringify(this.forgotPasswordForm)
+                });
+                this.closeModal();
+                this.authMode = 'login';
+                this.authForm.identifier = this.forgotPasswordForm.email;
+                this.authForm.password = '';
+                await Swal.fire({ icon: 'success', title: 'Password diperbarui', text: response.message });
+              }
+              return;
+            }
+
+            let endpoint = '';
+            let method = 'POST';
+            let body;
+            if (this.modalType === 'class') {
+              endpoint = this.editId ? `/api/classes/${this.editId}` : '/api/classes';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify(this.form);
+            }
+            if (this.modalType === 'programStudy') {
+              endpoint = this.editId ? `/api/program-studies/${this.editId}` : '/api/program-studies';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify(this.form);
+            }
+            if (this.modalType === 'user') {
+              endpoint = this.editId ? `/api/users/${this.editId}` : '/api/users';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify(this.form);
+            }
+            if (this.modalType === 'course') {
+              endpoint = this.editId ? `/api/courses/${this.editId}` : '/api/courses';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify(this.form);
+            }
+            if (this.modalType === 'activity') {
+              if (!this.selectedCourse?.id) throw new Error('Mata kuliah belum dipilih.');
+              endpoint = this.editId ? `/api/course-activities/${this.editId}` : `/api/courses/${this.selectedCourse.id}/activities`;
+              method = this.editId ? 'PUT' : 'POST';
+              const resourceUrl = this.activityFile ? await this.uploadFileToService(this.activityFile) : this.form.resourceUrl;
+              body = JSON.stringify({ ...this.form, resourceUrl });
+            }
+            if (this.modalType === 'activityResponse') {
+              if (!this.form.activityId) throw new Error('Aktivitas belum dipilih.');
+              endpoint = `/api/course-activities/${this.form.activityId}/responses`;
+              if (this.selectedActivity?.type === 'absensi') {
+                if (!this.form.locationLabel || this.form.latitude === '' || this.form.longitude === '') {
+                  await Swal.fire({
+                    icon: 'info',
+                    title: 'Aktifkan izin lokasi',
+                    text: 'Izinkan akses lokasi pada browser yang digunakan, lalu tekan "Ambil Ulang" sebelum menyimpan absensi.'
+                  });
+                  return;
+                }
+                const photoUrl = this.attendancePhotoFile ? await this.uploadFileToService(this.attendancePhotoFile) : this.form.photoUrl;
+                if (!photoUrl) throw new Error('Foto kehadiran wajib diunggah untuk absensi.');
+                body = JSON.stringify({ ...this.form, photoUrl });
+              } else {
+                const fileUrl = this.responseFile ? await this.uploadFileToService(this.responseFile) : this.form.fileUrl;
+                body = JSON.stringify({ ...this.form, fileUrl });
+              }
+            }
+            if (this.modalType === 'activityReview') {
+              endpoint = `/api/activity-responses/${this.form.responseId}/review`;
+              method = 'PUT';
+              body = JSON.stringify({ score: this.form.score, feedback: this.form.feedback });
+            }
+            if (this.modalType === 'krs') {
+              if (this.isMahasiswa && !this.selectedFile) throw new Error('Mahasiswa wajib mengunggah file PDF KRS.');
+              endpoint = '/api/krs';
+              const pdfPath = this.selectedFile ? await this.uploadFileToService(this.selectedFile, { pdfOnly: true }) : '';
+              body = JSON.stringify({ ...this.form, pdfPath });
+            }
+            if (this.modalType === 'grade') {
+              endpoint = this.editId ? `/api/grades/${this.editId}` : '/api/grades';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify(this.form);
+            }
+            if (this.modalType === 'announcement') {
+              const attachmentUrl = this.announcementFile
+                ? await this.uploadFileToService(this.announcementFile)
+                : this.form.attachmentUrl;
+              endpoint = this.editId ? `/api/announcements/${this.editId}` : '/api/announcements';
+              method = this.editId ? 'PUT' : 'POST';
+              body = JSON.stringify({
+                ...this.form,
+                attachmentUrl,
+                attachmentName: this.announcementFile ? this.announcementFile.name : this.form.attachmentName
+              });
+            }
+
+            const response = await fetch(endpoint, {
+              method,
+              headers: this.authHeaders(),
+              body
+            });
+            let data = {};
+            try { data = await response.json(); } catch (error) {}
+            if (!response.ok) throw new Error(data.message || 'Gagal menyimpan data.');
+            if (['activity', 'activityResponse', 'activityReview'].includes(this.modalType)) {
+              await this.loadCourseActivities();
+            } else {
+              await this.refreshAll();
+            }
+            this.closeModal();
+            if (data.credentials) {
+              await Swal.fire({
+                icon: 'success',
+                title: 'Akun berhasil dibuat',
+                html: `<div class="text-left"><p>${data.message || 'Data berhasil disimpan.'}</p><div class="mt-3 rounded-lg bg-slate-100 p-3"><p><strong>Username:</strong> ${data.credentials.username}</p><p><strong>Kata sandi:</strong> ${data.credentials.password}</p></div><p class="mt-2 text-sm text-slate-500">Simpan credential ini sebelum dibagikan ke pengguna.</p></div>`
+              });
+            } else {
+              await Swal.fire({ icon: 'success', title: 'Berhasil', text: data.message || 'Data berhasil disimpan.' });
+            }
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+          } finally {
+            this.modalLoading = false;
+          }
+        },
+        async deleteActivity(item) {
+          const result = await Swal.fire({
+            icon: 'warning',
+            title: 'Hapus aktivitas?',
+            text: 'Respons mahasiswa pada aktivitas ini juga akan terhapus.',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal'
+          });
+          if (!result.isConfirmed) return;
+          try {
+            const response = await this.api(`/api/course-activities/${item.id}`, { method: 'DELETE' });
+            await this.loadCourseActivities();
+            await Swal.fire({ icon: 'success', title: 'Berhasil', text: response.message || 'Aktivitas berhasil dihapus.' });
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+          }
+        },
+        async deleteItem(type, id) {
+          const label = { users: 'akun', programStudies: 'program studi', courses: 'mata kuliah', classes: 'kelas', krs: 'KRS', grades: 'nilai', announcements: 'pengumuman' }[type] || 'data';
+          const result = await Swal.fire({
+            icon: 'warning',
+            title: `Hapus ${label}?`,
+            text: 'Data yang dihapus tidak bisa dikembalikan.',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal'
+          });
+          if (!result.isConfirmed) return;
+          const endpoint = {
+              users: `/api/users/${id}`,
+              programStudies: `/api/program-studies/${id}`,
+              courses: `/api/courses/${id}`,
+            classes: `/api/classes/${id}`,
+            krs: `/api/krs/${id}`,
+            grades: `/api/grades/${id}`,
+            announcements: `/api/announcements/${id}`
+          }[type];
+          try {
+            const response = await this.api(endpoint, { method: 'DELETE' });
+            await this.refreshAll();
+            await Swal.fire({ icon: 'success', title: 'Berhasil', text: response.message || 'Data berhasil dihapus.' });
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+          }
+        },
+        async validateKrs(item, status) {
+          const result = await Swal.fire({
+            title: status === 'validated' ? 'Validasi KRS' : 'Tolak KRS',
+            input: 'textarea',
+            inputPlaceholder: 'Catatan untuk mahasiswa',
+            showCancelButton: true,
+            confirmButtonText: 'Simpan',
+            cancelButtonText: 'Batal'
+          });
+          if (result.dismiss) return;
+          try {
+            const response = await this.api(`/api/krs/${item.id}/validate`, {
+              method: 'PUT',
+              body: JSON.stringify({ status, note: result.value || '' })
+            });
+            await this.refreshAll();
+            await Swal.fire({ icon: 'success', title: 'Berhasil', text: response.message });
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal', text: error.message });
+          }
+        },
+        async loadReport() {
+          const id = this.reportStudentId || this.reportStudentOptions[0]?.id || (this.isMahasiswa ? this.user.id : '');
+          if (!id) return;
+          try {
+            this.report = await this.api(`/api/reports/${id}`);
+          } catch (error) {
+            await Swal.fire({ icon: 'error', title: 'Gagal memuat rapor', text: error.message });
+          }
+        },
+        printReport() {
+          window.print();
+        }
+      }
+    });
+
+    app.mount('#app');
+  </script>
+</body>
+</html>
