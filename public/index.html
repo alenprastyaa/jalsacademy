@@ -232,20 +232,6 @@
                   </div>
                 </div>
 
-                <div class="mt-8 grid sm:grid-cols-3 gap-3 text-sm">
-                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('admin', 'admin123')">
-                    <span class="block text-slate-400">Demo Admin</span>
-                    <span class="mt-1 block font-black">admin / admin123</span>
-                  </button>
-                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('dosen', 'dosen123')">
-                    <span class="block text-slate-400">Demo Dosen</span>
-                    <span class="mt-1 block font-black">dosen / dosen123</span>
-                  </button>
-                  <button class="rounded-lg border border-white/10 bg-white/5 p-4 text-left hover:bg-white/10" @click="quickLogin('mahasiswa', 'mahasiswa123')">
-                    <span class="block text-slate-400">Demo Mahasiswa</span>
-                    <span class="mt-1 block font-black">mahasiswa / mahasiswa123</span>
-                  </button>
-                </div>
               </div>
             </section>
 
@@ -2005,12 +1991,6 @@
           try { data = await response.json(); } catch (error) {}
           if (!response.ok) throw new Error(data.message || 'Permintaan gagal diproses.');
           return data;
-        },
-        quickLogin(username, password) {
-          this.authMode = 'login';
-          this.authForm.identifier = username;
-          this.authForm.password = password;
-          this.submitAuth();
         },
         async initialize() {
           try {
