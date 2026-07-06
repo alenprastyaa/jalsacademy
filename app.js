@@ -8,7 +8,7 @@ const mysql = require('mysql2/promise');
 const { Sequelize, DataTypes, Op } = require('sequelize');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 2000;
 const DB_NAME = 'jals_academy';
 const DB_USER = process.env.DB_USER || 'root';
 const DB_PASSWORD = process.env.DB_PASSWORD || '';
